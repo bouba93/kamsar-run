@@ -59,7 +59,7 @@ a{color:inherit}img{display:block;max-width:100%}
 <nav class="nav" id="nav">
   <a class="brand" href="#accueil" data-route=""><img src="img/logo.png" alt="Logo Randonnée Kamsar"><span>Randonnée Kamsar</span></a>
   <div class="links">
-    <a href="#parcours" data-route="parcours">Parcours 3D</a><a href="#calendrier" data-route="calendrier">Calendrier</a><a href="#stats" data-route="stats">Stats</a><a class="nshop" href="#boutique" data-route="boutique">Boutique</a><a href="#phototheque" data-route="phototheque">Photos</a><a href="#jeu" data-route="jeu">Jeu</a><a href="#rejoindre" data-route="rejoindre">Rejoindre</a>
+    <a href="#parcours" data-route="parcours">Parcours 3D</a><a href="#calendrier" data-route="calendrier">Calendrier</a><a href="#stats" data-route="stats">Stats</a><a class="nshop" href="#boutique" data-route="boutique">Boutique</a><a href="#phototheque" data-route="phototheque">Photos</a><a href="#jeu" data-route="jeu">Jeu</a><a href="#equipe" data-route="equipe">Équipe</a><a href="#rejoindre" data-route="rejoindre">Rejoindre</a>
   </div>
 </nav>
 
@@ -395,6 +395,30 @@ a{color:inherit}img{display:block;max-width:100%}
 </section>
 
 <style>
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.mem{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.3);transition:transform .3s}
+.mem:hover{transform:translateY(-6px)}
+.mem img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.mem figcaption{padding:14px 16px 16px;border-top:3px solid var(--gold)}
+.mem b{display:block;font:900 italic 20px/1.15 Montserrat,sans-serif}
+.mem span{display:block;margin-top:4px;color:var(--gold2);font-weight:700;font-size:14px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.mem b{font-size:17px}.mem span{font-size:13px}}
+</style>
+<section class="band alt" id="equipe">
+  <div class="wrap">
+    <h2>L'équipe Randonnée Kamsar</h2>
+    <p class="lede">Ils préparent les parcours, veillent à la sécurité du groupe et partagent chaque sortie.</p>
+    <div class="team">
+      <figure class="mem"><img src="team/mohamed-lamine-drame.jpg" alt="Mohamed Lamine Dramé" loading="lazy"><figcaption><b>Mohamed Lamine Dramé</b><span>Coordonnateur</span></figcaption></figure>
+      <figure class="mem"><img src="team/fatoumata-binta-lamine-diallo.jpg" alt="Fatoumata Binta Lamine Diallo" loading="lazy"><figcaption><b>Fatoumata Binta Lamine Diallo</b><span>Responsable de la communication</span></figcaption></figure>
+      <figure class="mem"><img src="team/djibril-sylla.jpg" alt="Djibril Sylla" loading="lazy"><figcaption><b>Djibril Sylla</b><span>Analyste itinéraires et risques</span></figcaption></figure>
+      <figure class="mem"><img src="team/aboubacar-camara.jpg" alt="Aboubacar Camara" loading="lazy"><figcaption><b>Aboubacar Camara</b><span>Analyste et infographiste</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
 .join .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .join .when{font:900 italic clamp(56px,10vw,120px)/.95 Montserrat,sans-serif;color:var(--gold);margin-top:22px}
 .join .when span{display:block;font-size:.36em;color:var(--ink);margin-bottom:6px}
@@ -404,7 +428,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .join img.ph{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 @media(max-width:800px){.join .top,.tips{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt join" id="rejoindre">
+<section class="band join" id="rejoindre">
   <div class="wrap">
     <div class="top">
       <div>
@@ -726,8 +750,8 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key
 var currentRoute='';
 const PATHS=/(^|\.)randonneekamsar\.com$|\.vercel\.app$/.test(location.hostname);
 const ORIGIN=PATHS?location.origin:'https://randonneekamsar.com';
-const RMAP={'':'accueil',parcours:'accueil',calendrier:'calendrier',stats:'stats',boutique:'boutique',affiches:'affiches',phototheque:'photos',jeu:'jeu',rejoindre:'rejoindre'};
-const TITLES={'':'Randonnée Kamsar · Marche chaque samedi à 7h à Kamsar',parcours:'Parcours 3D',calendrier:'Calendrier',stats:'Statistiques',boutique:'Boutique t-shirts',affiches:'Affiches',phototheque:'Photothèque',jeu:'Jeu Kamsar Run',rejoindre:'Nous rejoindre'};
+const RMAP={'':'accueil',parcours:'accueil',calendrier:'calendrier',stats:'stats',boutique:'boutique',affiches:'affiches',phototheque:'photos',jeu:'jeu',equipe:'equipe',rejoindre:'rejoindre'};
+const TITLES={'':'Randonnée Kamsar · Marche chaque samedi à 7h à Kamsar',parcours:'Parcours 3D',calendrier:'Calendrier',stats:'Statistiques',boutique:'Boutique t-shirts',affiches:'Affiches',phototheque:'Photothèque',jeu:'Jeu Kamsar Run',equipe:'L\'équipe',rejoindre:'Nous rejoindre'};
 function linkFor(r){return ORIGIN+'/'+r}
 function readRoute(){const raw=PATHS?location.pathname.replace(/^\/+|\/+$/g,''):location.hash.slice(1);return decodeURIComponent(raw).toLowerCase()}
 function setUrl(r,replace){try{const u=PATHS?('/'+r):(r?'#'+r:location.pathname+location.search);if((PATHS?location.pathname:location.hash)===(PATHS?u:(r?'#'+r:'')))return;history[replace?'replaceState':'pushState']({r},'',u)}catch(e){}
