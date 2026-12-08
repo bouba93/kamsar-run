@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Randonnée Kamsar</title>
+<title>Randonnée Kamsar · Marche chaque samedi à 7h à Kamsar</title>
+<meta name="description" content="Randonnée Kamsar : la marche de groupe de Kamsar (Guinée), chaque samedi à 7h00. Parcours en 3D, calendrier, statistiques, photos, boutique de t-shirts et jeu Kamsar Run.">
+<meta name="theme-color" content="#0a2618">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://randonneekamsar.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Randonnée Kamsar">
+<meta property="og:title" content="Randonnée Kamsar · chaque samedi à 7h00">
+<meta property="og:description" content="Marchons ensemble, restons en forme. Parcours 3D, photos, stats et boutique.">
+<meta property="og:image" content="https://randonneekamsar.com/img/og.jpg">
+<meta property="og:url" content="https://randonneekamsar.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&family=DM+Sans:wght@400;500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
@@ -12,7 +25,7 @@
    IDEA: la carte de Kamsar en 3D sur laquelle on marche le parcours en défilant.
    PICTURE: presqu'île de Kamsar au lever du soleil : estuaire du Rio Nunez, port CBG, quartiers, stade, château d'eau, marcheurs.
    COLOUR and TYPE: vert forêt profond, or du logo, rouge latérite ; Montserrat italique noire + DM Sans + Kaushan Script pour la devise.
-   LAYOUT: scène 3D épinglée avec étapes, puis bandes pleine largeur : calendrier, stats, honneur, boutique 3D, photos, rejoindre. */
+   LAYOUT: carte 3D plein écran avec lecteur d'étapes, puis bandes pleine largeur : calendrier, stats, boutique 3D, affiches, photos, jeu, rejoindre. */
 :root{color-scheme:dark;--bg:#0a2618;--bg2:#0f3322;--card:#14402b;--ink:#f4f1e6;--mute:#b9c9b5;--gold:#f0b828;--gold2:#ffd65a;--rouge:#c8562a;--wa:#25d366;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -44,85 +57,84 @@ a{color:inherit}img{display:block;max-width:100%}
 @media(max-width:700px){.nav .links a{padding:10px 8px;font-size:14px}}
 </style>
 <nav class="nav" id="nav">
-  <a class="brand" href="#accueil"><img src="img/logo.png" alt="Logo Randonnée Kamsar"><span>Randonnée Kamsar</span></a>
+  <a class="brand" href="#accueil" data-route=""><img src="img/logo.png" alt="Logo Randonnée Kamsar"><span>Randonnée Kamsar</span></a>
   <div class="links">
-    <a href="#parcours">Parcours</a><a href="#calendrier">Calendrier</a><a href="#stats">Stats</a><a class="nshop" href="#boutique">Boutique</a><a href="#photos">Photos</a><a href="#rejoindre">Rejoindre</a>
+    <a href="#parcours" data-route="parcours">Parcours 3D</a><a href="#calendrier" data-route="calendrier">Calendrier</a><a href="#stats" data-route="stats">Stats</a><a class="nshop" href="#boutique" data-route="boutique">Boutique</a><a href="#phototheque" data-route="phototheque">Photos</a><a href="#jeu" data-route="jeu">Jeu</a><a href="#rejoindre" data-route="rejoindre">Rejoindre</a>
   </div>
 </nav>
 
 <style>
-.sim{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1b3a26 url(photos/full/p44.jpg) center/cover}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,16,.72),rgba(6,26,16,0) 55%),linear-gradient(0deg,rgba(6,26,16,.5),rgba(6,26,16,0) 35%)}
-.track{position:relative;margin-top:-100vh;margin-top:-100svh;z-index:2;pointer-events:none}
-.track a,.track button{pointer-events:auto}
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px max(5vw,16px) 64px}
-.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(240,184,40,.16);border:1px solid rgba(240,184,40,.5);color:var(--gold2);font-weight:700;font-size:14px}
-.hero h1{font-size:clamp(46px,9vw,112px);margin:18px 0 0;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.hero h1 em{color:var(--gold)}
-.hero p{font-size:clamp(17px,2vw,20px);max-width:36ch;margin:18px 0 28px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.scrollhint{margin-top:40px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
-.scrollhint i{width:22px;height:34px;border:2px solid var(--mute);border-radius:12px;position:relative}
-.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:sh 1.6s infinite}
-@keyframes sh{to{transform:translateY(10px);opacity:0}}
-.step{min-height:110vh;display:flex;align-items:center;padding:90px max(5vw,16px)}
-.card{width:min(400px,100%);background:rgba(8,32,20,.84);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);pointer-events:auto}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.card .in{padding:18px 20px 20px}.card .tag{font:800 italic 13px Montserrat,sans-serif;color:var(--gold)}
-.card h3{font-size:26px;margin:6px 0 8px}.card p{margin:0;color:var(--mute);font-size:15.5px}
-.step:nth-child(odd) .card{margin-left:auto}
+.stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1b3a26 url(photos/full/p44.jpg) center/cover}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.stage .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,16,.72),rgba(6,26,16,0) 58%),linear-gradient(0deg,rgba(6,26,16,.55),rgba(6,26,16,0) 38%);transition:opacity .6s}
+.stage[data-mode=tour] .shade{opacity:.45}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:96px max(5vw,16px) 64px;transition:opacity .5s,transform .5s}
+.stage[data-mode=tour] .intro{opacity:0;transform:translateY(-20px);pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(240,184,40,.16);border:1px solid rgba(240,184,40,.5);color:var(--gold2);font-weight:700;font-size:14px;align-self:flex-start}
+.intro h1{font-size:clamp(46px,9vw,112px);margin:18px 0 0;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.intro h1 em{color:var(--gold)}
+.intro p{font-size:clamp(17px,2vw,20px);max-width:36ch;margin:18px 0 28px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.intro .cta{display:flex;flex-wrap:wrap;gap:12px}
+.intro .hint{font-size:14px;color:var(--mute);margin:18px 0 0;max-width:44ch}
 .maplinks{position:absolute;top:76px;right:max(4vw,14px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .maplinks a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(6,26,16,.82);border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none}
 .maplinks small{font-size:12px;color:var(--mute);background:rgba(6,26,16,.7);padding:2px 10px;border-radius:999px}
-.hud{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 24px));z-index:3;background:rgba(6,26,16,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 16px 14px;opacity:0;transition:opacity .4s;pointer-events:none}
-.hud.on{opacity:1;pointer-events:auto}
-.hud .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:center}
-.hud .k{font-size:12.5px;color:var(--mute)}
-.hud .v{font:900 italic clamp(20px,3vw,28px)/1.1 Montserrat,sans-serif;white-space:nowrap}
-.hud .v small{font-size:.55em;color:var(--gold);margin-left:3px}
-.hud button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--gold2);font:800 14px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
-.bar{position:relative;height:8px;margin-top:12px;border-radius:4px;background:rgba(255,255,255,.12)}
-.bar b{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--rouge))}
-.bar i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#0a2618;border:2px solid var(--gold)}
-@media(max-width:600px){.hud .row{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.hud .x{display:none}.step{align-items:flex-start;padding-top:80px}.step .card{margin:0 auto!important}.maplinks{top:70px}.maplinks small{display:none}}
+.scard{position:absolute;left:max(4vw,14px);top:96px;width:min(360px,calc(100% - 28px));background:rgba(8,32,20,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;transform:translateX(-16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.stage[data-mode=tour] .scard{opacity:1;transform:none;pointer-events:auto}
+.scard img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.scard .in{padding:14px 18px 16px}.scard .tag{font:800 italic 13px Montserrat,sans-serif;color:var(--gold)}
+.scard h3{font-size:24px;margin:4px 0 6px}.scard p{margin:0;color:var(--mute);font-size:15px}
+.player{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(820px,calc(100% - 24px));z-index:4;background:rgba(6,26,16,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 14px;opacity:0;transition:opacity .45s,transform .45s;pointer-events:none}
+.stage[data-mode=tour] .player{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pstats .k{font-size:12px;color:var(--mute)}
+.pstats .v{font:900 italic clamp(19px,2.6vw,26px)/1.1 Montserrat,sans-serif;white-space:nowrap}
+.pstats .v small{font-size:.55em;color:var(--gold);margin-left:3px}
+.pctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.pctl button{flex:none;min-width:44px;height:44px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--gold2);font:800 15px Montserrat,sans-serif;cursor:pointer;padding:0 12px}
+.pctl button.main{background:var(--gold);color:#13210f;min-width:56px}
+.pctl .track{position:relative;flex:1;height:44px;display:flex;align-items:center}
+.pctl input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold);cursor:pointer}
+.dots{position:absolute;left:8px;right:8px;top:50%;height:0;pointer-events:none}
+.dots i{position:absolute;width:10px;height:10px;margin:-14px 0 0 -5px;border-radius:50%;background:#0a2618;border:2px solid var(--gold)}
+@media(max-width:600px){.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pstats .x{display:none}.scard{top:auto;bottom:178px;left:12px;width:calc(100% - 24px);display:grid;grid-template-columns:96px minmax(0,1fr)}.scard img{height:100%;aspect-ratio:auto}.scard .in{padding:10px 12px}.scard h3{font-size:19px}.scard p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.maplinks{top:70px}.maplinks small{display:none}.pctl #exitTour span{display:none}}
 </style>
-<section class="sim" id="accueil">
-  <div class="stage" id="stage">
+<section id="accueil" aria-label="Accueil et parcours en 3D">
+  <div class="stage" id="stage" data-mode="intro">
     <canvas id="c" aria-label="Carte 3D de Kamsar avec le parcours de la randonnée"></canvas>
     <div class="shade"></div>
+    <div class="intro" id="intro">
+      <span class="kicker">● Chaque samedi à 7h00</span>
+      <h1>Randonnée<br><em>Kamsar</em></h1>
+      <p>On marche ensemble, on reste en forme. Survolez Kamsar en 3D et suivez le groupe sur son parcours.</p>
+      <div class="cta">
+        <button class="btn" type="button" id="startTour">▶ Lancer la randonnée 3D</button>
+        <a class="btn ghost" href="#boutique" data-route="boutique">La boutique</a>
+      </div>
+      <p class="hint">Pas besoin de manipuler la carte : la visite avance toute seule, avec des boutons pour faire pause, revenir ou passer à l'étape suivante.</p>
+    </div>
     <div class="maplinks">
-      <a href="https://www.google.com/maps/place/Kamsar,+Guin%C3%A9e/@10.655,-14.605,13z" target="_blank" rel="noopener">📍 Kamsar sur Google Maps</a>
+      <a href="https://www.google.com/maps/place/Kamsar,+Guin%C3%A9e/@10.655,-14.605,13z" target="_blank" rel="noopener noreferrer">📍 Kamsar sur Google Maps</a>
       <small>Carte 3D illustrée · positions indicatives</small>
     </div>
-    <div class="hud" id="hud">
-      <div class="row">
+    <aside class="scard" id="scard" aria-live="polite"><img id="sImg" alt=""><div class="in"><div class="tag" id="sTag"></div><h3 id="sTitle"></h3><p id="sText"></p></div></aside>
+    <div class="player" id="player" role="group" aria-label="Lecteur du parcours">
+      <div class="pstats">
         <div><div class="k">Distance</div><div class="v" id="hDist">0,00<small>km</small></div></div>
         <div><div class="k">Heure</div><div class="v" id="hTime">7h00</div></div>
         <div class="x"><div class="k">Vitesse moy.</div><div class="v">5,5<small>km/h</small></div></div>
         <div class="x"><div class="k">Marcheurs</div><div class="v">62</div></div>
-        <button id="auto" type="button" aria-pressed="false">▶ Auto</button>
       </div>
-      <div class="bar" id="bar"><b id="barFill"></b></div>
-    </div>
-  </div>
-  <div class="track">
-    <div class="hero">
-      <div>
-        <span class="kicker">● Chaque samedi à 7h00</span>
-        <h1>Randonnée<br><em>Kamsar</em></h1>
-        <p>On marche ensemble, on reste en forme. Survolez Kamsar en 3D puis faites le parcours avec nous, pas à pas.</p>
-        <div class="cta">
-          <a class="btn" href="#parcours">Lancer la randonnée</a>
-          <a class="btn ghost" href="#boutique">La boutique</a>
-        </div>
-        <div class="scrollhint"><i></i>Faites défiler pour marcher</div>
+      <div class="pctl">
+        <button type="button" id="prevStep" aria-label="Étape précédente">⏮</button>
+        <button type="button" class="main" id="playTour" aria-label="Pause">❚❚</button>
+        <button type="button" id="nextStep" aria-label="Étape suivante">⏭</button>
+        <div class="track"><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position dans le parcours"><div class="dots" id="dots"></div></div>
+        <button type="button" id="exitTour" aria-label="Quitter la visite">✕ <span>Quitter</span></button>
       </div>
     </div>
-    <div id="parcours"></div>
-    <div id="steps"></div>
   </div>
+  <div id="parcours"></div>
 </section>
 
 <style>
@@ -267,10 +279,10 @@ a{color:inherit}img{display:block;max-width:100%}
         <span class="lbl">Quantité</span>
         <div class="qty"><button type="button" id="qMinus" aria-label="Moins">−</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="Plus">+</button></div>
         <div class="fields">
-          <label>Votre nom<input id="fName" autocomplete="name" required></label>
-          <label>Quartier<input id="fQuartier"></label>
-          <label class="full">Téléphone WhatsApp<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-          <label class="full">Note (facultatif)<textarea id="fNote" placeholder="Ex. : livraison au départ de la randonnée samedi"></textarea></label>
+          <label>Votre nom<input id="fName" autocomplete="name" maxlength="60" required></label>
+          <label>Quartier<input id="fQuartier" maxlength="60"></label>
+          <label class="full">Téléphone WhatsApp<input id="fTel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+          <label class="full">Note (facultatif)<textarea id="fNote" placeholder="Ex. : livraison au départ de la randonnée samedi" maxlength="300"></textarea></label>
         </div>
         <div class="sum" id="sum"></div>
         <div class="acts">
@@ -278,6 +290,7 @@ a{color:inherit}img{display:block;max-width:100%}
           <button class="btn ghost" type="button" id="copy">Copier la commande</button>
         </div>
         <div class="msg" id="msg" role="status"></div>
+        <p class="how">Aucune donnée n'est enregistrée par le site : vos informations servent seulement à rédiger le message WhatsApp.</p>
         <p class="how" id="how">Le groupe WhatsApp est réservé aux annonces : votre commande est envoyée en message privé à un administrateur de Randonnée Kamsar.</p>
       </form>
     </div>
@@ -331,14 +344,53 @@ a{color:inherit}img{display:block;max-width:100%}
 .masonry button:hover{transform:perspective(800px) rotateX(3deg) translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.4)}
 .masonry img{width:100%;height:auto}
 .more{display:flex;justify-content:center;margin-top:18px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.dl a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;font-size:14px}.dl a span{color:var(--mute);font-weight:500}
 </style>
-<section class="band" id="photos">
+<section class="band" id="photos" data-route-id="phototheque">
   <div class="wrap">
     <h2>La photothèque</h2>
-    <p class="lede">Les photos des sorties du 14 novembre à Kassmakoro, du 21 novembre à Taïgbé, du 28 novembre dans la cité et du 5 décembre, retouchées et signées Randonnée Kamsar. Touchez une photo pour l'agrandir.</p>
+    <p class="lede">Les photos des sorties du 14 novembre à Kassmakoro, du 21 novembre à Taïgbé, du 28 novembre dans la cité et du 5 décembre, retouchées et signées Randonnée Kamsar. Touchez une photo pour l'agrandir, la télécharger ou partager son lien.</p>
     <div class="chips" id="chips" role="group" aria-label="Filtrer les photos"></div>
     <div class="masonry" id="grid"></div>
     <div class="more"><button class="btn ghost" id="more" type="button">Afficher plus de photos</button></div>
+    <div class="dl" id="dl"></div>
+  </div>
+</section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.game .pic{border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.4);background:#f6c36e}
+.game .pic svg{display:block;width:100%;height:auto}
+.game ul{padding-left:20px;color:var(--mute);margin:16px 0 22px}.game li{margin:4px 0}
+.game .acts{display:flex;flex-wrap:wrap;gap:10px}
+.runner{animation:run .6s steps(2) infinite}@keyframes run{50%{transform:translateY(-3px)}}
+.jump{animation:jmp 1.6s ease-in-out infinite;transform-origin:center}@keyframes jmp{0%,100%{transform:translateY(0)}40%{transform:translateY(-38px)}}
+@media(max-width:800px){.game{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="jeu">
+  <div class="wrap game">
+    <div>
+      <h2>Kamsar Run : le jeu de la randonnée</h2>
+      <p class="lede">Un jeu de course sans fin aux couleurs de Randonnée Kamsar. Le randonneur saute la vase, les troncs, les rochers et les motos-taxis, ramasse étoiles et gourdes, et traverse pistes de latérite, rizières, fleuve et mangrove.</p>
+      <ul>
+        <li>Touchez l'écran pour sauter, maintenez pour sauter plus haut, retouchez en l'air pour un double saut.</li>
+        <li>Mode 2 joueurs sur le même téléphone.</li>
+        <li>Installable comme une application et jouable hors connexion.</li>
+      </ul>
+      <div class="acts"><a class="btn" href="https://jeu.randonneekamsar.com" target="_blank" rel="noopener noreferrer">▶ Jouer à Kamsar Run</a></div>
+      <p class="note">Le jeu s'ouvre dans un nouvel onglet. Les scores restent sur votre téléphone.</p>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 600 360"><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5f84"/><stop offset=".55" stop-color="#e9a96c"/><stop offset="1" stop-color="#f8d58f"/></linearGradient></defs>
+        <rect width="600" height="360" fill="url(#gsky)"/><circle cx="470" cy="150" r="46" fill="#fff0b8"/>
+        <path d="M0 230 Q90 190 180 225 T380 215 T600 222 V360 H0Z" fill="#2f6b35"/><path d="M0 255 Q120 238 260 252 T600 248 V360 H0Z" fill="#3f8a3a"/>
+        <g fill="#e2662a"><rect x="96" y="120" width="10" height="110"/><circle cx="101" cy="112" r="26"/></g><text x="101" y="117" fill="#fff" font-size="11" font-weight="800" text-anchor="middle" font-family="Montserrat,sans-serif">KAMSAR</text>
+        <rect x="0" y="282" width="600" height="78" fill="#c25a2c"/><path d="M0 300 H600" stroke="#a34a24" stroke-width="3" stroke-dasharray="26 22"/>
+        <rect x="390" y="262" width="70" height="22" rx="10" fill="#6b4226"/><circle cx="398" cy="273" r="9" fill="#8a5a3a"/>
+        <g class="jump"><g transform="translate(250 196)"><circle cx="20" cy="8" r="9" fill="#5a3622"/><rect x="11" y="-4" width="20" height="6" rx="3" fill="#111"/><path d="M8 18 h24 l-3 34 h-18z" fill="#161616"/><circle cx="20" cy="32" r="6" fill="#f0b828"/><path d="M12 52 l-12 26 M28 52 l14 22" stroke="#1d1d22" stroke-width="8" stroke-linecap="round"/><path d="M8 24 l-16 16 M32 24 l16 -10" stroke="#5a3622" stroke-width="6" stroke-linecap="round"/></g></g>
+        <g fill="#ffd65a"><path d="M520 222 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z"/><path d="M180 200 l4 8 9 1 -6 6 1 9 -8 -4 -8 4 1 -9 -6 -6 9 -1z"/></g>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -389,7 +441,9 @@ footer img{width:52px;height:52px}
 .lb button{position:absolute;min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(20,64,43,.85);color:var(--ink);font-size:22px;cursor:pointer}
 .lb .x{top:16px;right:16px}.lb .p{left:14px;top:50%;transform:translateY(-50%)}.lb .n{right:14px;top:50%;transform:translateY(-50%)}
 .lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;color:var(--mute);font-size:14px}
-.lb .ct button{position:static;border-radius:999px;font-size:14px;padding:0 16px;font-weight:700}
+.lb .ct{flex-wrap:wrap;justify-content:center;width:calc(100% - 24px)}.lb .ct button,.lb .ct .lbb{position:static;display:inline-flex;align-items:center;min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(20,64,43,.85);color:var(--ink);font:700 14px "DM Sans",sans-serif;padding:0 16px;text-decoration:none;cursor:pointer}
+.lbmsg{position:absolute;top:22px;left:50%;transform:translateX(-50%);color:var(--gold2);font-size:14px;background:rgba(6,26,16,.9);padding:6px 14px;border-radius:999px;display:none}
+.lb img{max-height:76vh}
 .tip-evo{position:absolute;pointer-events:none;background:#0a2618;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-120%);display:none}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie">
@@ -397,13 +451,15 @@ footer img{width:52px;height:52px}
   <button class="x" id="lbX" type="button" aria-label="Fermer">✕</button>
   <button class="p" id="lbP" type="button" aria-label="Précédente">‹</button>
   <button class="n" id="lbN" type="button" aria-label="Suivante">›</button>
-  <div class="ct"><span id="lbC"></span><button id="lbPlay" type="button">▶ Diaporama</button></div>
+  <div class="ct"><span id="lbC"></span><button id="lbPlay" type="button">▶ Diaporama</button><a id="lbDl" class="lbb" href="#" download>⬇ Télécharger</a><button id="lbLink" type="button">🔗 Lien</button></div>
+  <div class="lbmsg" id="lbMsg" role="status"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 /* ========== CONFIG ========== */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ADMIN_WA = '224625103529';      // numéro WhatsApp de l'administrateur, format international sans + (ex. 224620000000)
 const PRICE = null;       // prix du t-shirt en GNF, ex. 100000 ; null = communiqué par l'admin
 const GROUP = 'https://chat.whatsapp.com/EgP8pQhBjIy5EKX7rePIVp';
@@ -424,32 +480,39 @@ const ALL=Array.from({length:148},(_,i)=>i+1);
 const COLORS=[{k:'blanc',n:'Blanc',c:'#f4f3ef',ink:'#16553a',sw:'#e8a91a',sl:'#16553a'},{k:'noir',n:'Noir',c:'#1b1c1e',ink:'#ffffff',sw:'#f0b828',sl:'#2f8a3c'},{k:'bleu',n:'Bleu',c:'#1f55c4',ink:'#ffffff',sw:'#f0b828',sl:'#ffffff'},{k:'jaune',n:'Jaune',c:'#f2c230',ink:'#14492f',sw:'#14492f',sl:'#14492f'}];
 const SIZES=['S','M','L','XL','XXL','3XL'];
 
-/* ========== ÉTAPES ========== */
-document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<div class="step"><article class="card"><img src="photos/thumb/p${pad(s.img)}.jpg" alt="" loading="lazy"><div class="in"><div class="tag">${s.tag}</div><h3>${s.title}</h3><p>${s.text}</p></div></article></div>`).join('');
-const bar=document.getElementById('bar');
-STEPS.forEach((s,i)=>{const t=document.createElement('i');t.style.left=(i/(STEPS.length-1)*100)+'%';bar.appendChild(t)});
-const stepNodes=[...document.querySelectorAll('.step')];
-let prog=-1;
-function readProg(){const vh=innerHeight,mid=scrollY+vh/2,c=n=>n.getBoundingClientRect().top+scrollY+n.offsetHeight/2;
-  const a=c(stepNodes[0]),b=c(stepNodes[stepNodes.length-1]),heroEnd=a-vh*.6;
-  if(mid<heroEnd)return -1+Math.max(0,(mid-vh/2)/(heroEnd-vh/2));return Math.min(1,Math.max(0,(mid-a)/(b-a)))}
-const hud=document.getElementById('hud'),hDist=document.getElementById('hDist'),hTime=document.getElementById('hTime'),barFill=document.getElementById('barFill'),nav=document.getElementById('nav'),calSec=document.getElementById('calendrier');
-function updateHud(){const p=Math.max(0,prog);
-  hud.classList.toggle('on',prog>-0.15&&scrollY<calSec.offsetTop-innerHeight*.5);
-  hDist.innerHTML=(6.32*p).toFixed(2).replace('.',',')+'<small>km</small>';
-  const m=Math.round(87*p);hTime.textContent=(7+Math.floor(m/60))+'h'+pad(m%60);
-  barFill.style.width=(p*100)+'%';nav.classList.toggle('solid',scrollY>innerHeight*.6)}
-const autoBtn=document.getElementById('auto');let auto=false,last=0;
-function setAuto(v){auto=v;autoBtn.setAttribute('aria-pressed',v);autoBtn.textContent=v?'❚❚ Pause':'▶ Auto'}
-autoBtn.addEventListener('click',()=>setAuto(!auto));
-['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,ev=>{if(auto&&ev.target!==autoBtn)setAuto(false)},{passive:true}));
+/* ========== LECTEUR DU PARCOURS ========== */
+const stage=document.getElementById('stage'),nav=document.getElementById('nav');
+const hDist=document.getElementById('hDist'),hTime=document.getElementById('hTime'),scrub=document.getElementById('scrub'),playBtn=document.getElementById('playTour');
+const sImg=document.getElementById('sImg'),sTag=document.getElementById('sTag'),sTitle=document.getElementById('sTitle'),sText=document.getElementById('sText');
+const NS=STEPS.length,SP=STEPS.map((_,i)=>i/(NS-1)),DUR=55,HOLD=2.6;
+let mode='intro',prog=-1,playing=false,hold=0,shownStep=-1,last=0;
+document.getElementById('dots').innerHTML=SP.map(v=>`<i style="left:${v*100}%"></i>`).join('');
+STEPS.forEach(s=>{const im=new Image();im.src=`photos/thumb/p${pad(s.img)}.jpg`});
+function stepAt(p){let k=0;SP.forEach((v,i)=>{if(p>=v-.02)k=i});return k}
+function showStep(k){if(k===shownStep)return;shownStep=k;const s=STEPS[k];sImg.src=`photos/thumb/p${pad(s.img)}.jpg`;sTag.textContent=`Étape ${k+1} / ${NS} · ${s.tag}`;sTitle.textContent=s.title;sText.textContent=s.text}
+function setPlaying(v){playing=v;playBtn.textContent=v?'❚❚':(prog>=1?'⟲':'▶');playBtn.setAttribute('aria-label',v?'Pause':(prog>=1?'Rejouer':'Lecture'))}
+function startTour(){mode='tour';stage.dataset.mode='tour';if(prog<0||prog>=1)prog=0;hold=HOLD;shownStep=-1;showStep(stepAt(prog));setPlaying(true)}
+function exitTour(){mode='intro';stage.dataset.mode='intro';setPlaying(false);prog=-1}
+function jump(k){k=Math.max(0,Math.min(NS-1,k));prog=SP[k];hold=HOLD;showStep(k)}
+document.getElementById('startTour').addEventListener('click',()=>{startTour();route('parcours',true)});
+document.getElementById('exitTour').addEventListener('click',()=>{exitTour();route('',true)});
+playBtn.addEventListener('click',()=>{if(prog>=1){prog=0;hold=HOLD;setPlaying(true)}else setPlaying(!playing)});
+document.getElementById('prevStep').addEventListener('click',()=>{const k=stepAt(prog);jump(prog-SP[k]>.03?k:k-1)});
+document.getElementById('nextStep').addEventListener('click',()=>jump(stepAt(prog)+1));
+scrub.addEventListener('input',()=>{prog=scrub.value/1000;hold=0;showStep(stepAt(prog))});
+scrub.addEventListener('pointerdown',()=>setPlaying(false));
+stage.addEventListener('keydown',e=>{if(mode!=='tour')return;if(e.key==='ArrowRight'&&e.target.type!=='range')jump(stepAt(prog)+1);if(e.key==='ArrowLeft'&&e.target.type!=='range'){const k=stepAt(prog);jump(prog-SP[k]>.03?k:k-1)}});
+function tourTick(dt){if(mode!=='tour')return;
+  if(playing){if(hold>0)hold-=dt;else{const before=prog;prog=Math.min(1,prog+dt/DUR);const nxt=SP.find(v=>v>before+1e-6&&v<=prog);if(nxt!==undefined){prog=nxt;hold=HOLD}if(prog>=1){prog=1;setPlaying(false)}}}
+  showStep(stepAt(prog));scrub.value=Math.round(prog*1000);
+  hDist.innerHTML=(6.32*prog).toFixed(2).replace('.',',')+'<small>km</small>';const m=Math.round(87*prog);hTime.textContent=(7+Math.floor(m/60))+'h'+pad(m%60)}
 
 /* ========== CARTE 3D DE KAMSAR ========== */
 const canvas=document.getElementById('c');let three=null;
 if(window.THREE){try{three=buildScene()}catch(e){console.warn(e);three=null}}
 function buildScene(){
   const T=THREE,LY=1.2;
-  const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  const small=innerWidth<700;const renderer=new T.WebGLRenderer({canvas,antialias:!small,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.5));
   const scene=new T.Scene();
   const sky=document.createElement('canvas');sky.width=4;sky.height=256;const sg=sky.getContext('2d'),gr=sg.createLinearGradient(0,0,0,256);
   gr.addColorStop(0,'#33577a');gr.addColorStop(.5,'#c7906c');gr.addColorStop(.8,'#f6c36e');gr.addColorStop(1,'#f9dc9a');sg.fillStyle=gr;sg.fillRect(0,0,4,256);
@@ -481,7 +544,7 @@ function buildScene(){
   for(let z=-20;z<=230;z+=28)road(-140,z,140,z,z%56?3.2:5);
   road(140,40,320,40,6);road(-120,-30,120,-30,6);
   // maisons des quartiers
-  const H=[];for(let x=-134;x<136;x+=7)for(let z=-26;z<240;z+=7){if(!inside(x,z)||!inside(x-8,z)||rnd()<.32)continue;if(Math.hypot(x-STADE.x,z-STADE.z)<32||Math.hypot(x-MARKET.x,z-MARKET.z)<16)continue;
+  const H=[];for(let x=-134;x<136;x+=7)for(let z=-26;z<240;z+=7){if(!inside(x,z)||!inside(x-8,z)||rnd()<(small?.55:.32))continue;if(Math.hypot(x-STADE.x,z-STADE.z)<32||Math.hypot(x-MARKET.x,z-MARKET.z)<16)continue;
     const gx=((x+140)%28+28)%28,gz=((z+20)%28+28)%28;if(gx<4||gz<4)continue;H.push([x+rnd()*1.5,z+rnd()*1.5,rnd()*.3])}
   const wallM=new T.InstancedMesh(new T.BoxGeometry(5,3,4.4),new T.MeshStandardMaterial({flatShading:true}),H.length);
   const roofM=new T.InstancedMesh(new T.ConeGeometry(4.2,1.8,4),new T.MeshStandardMaterial({flatShading:true}),H.length);
@@ -550,20 +613,20 @@ function buildScene(){
   function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?64:48;camera.updateProjectionMatrix()}
   resize();addEventListener('resize',resize);
   const ov=new T.Vector3(),ol=new T.Vector3(),fp=new T.Vector3(),fl=new T.Vector3();
-  function frame(time,p){
+  let lt=0;function frame(time,p){const dtc=Math.min(.1,Math.max(.001,time-lt||.016));lt=time;
     const tl=Math.max(.004,Math.min(1,p<0?.004:p));
     walkers.forEach(g=>{const u=Math.max(0,Math.min(1,tl-g.userData.lag)),pt=curve.getPointAt(u),tg=curve.getTangentAt(u);g.position.set(pt.x-tg.z*g.userData.off,LY+Math.abs(Math.sin(time*7+g.userData.ph))*.2*(p>=0&&p<1?1:0),pt.z+tg.x*g.userData.off);g.rotation.y=Math.atan2(tg.x,tg.z)});
     const lead=curve.getPointAt(tl),tan=curve.getTangentAt(tl);
     fp.set(lead.x-tan.x*34+tan.z*18,LY+22,lead.z-tan.z*34-tan.x*18);fl.set(lead.x+tan.x*18,LY+3,lead.z+tan.z*18);
     let wp,wl;
-    if(p<0){const a=time*.04,k=-p;ov.set(Math.cos(a)*360,270,Math.sin(a)*320+60);ol.set(10,0,20);wp=ov.lerp(fp,1-k);wl=ol.lerp(fl,1-k)}
+    if(p<0){const a=time*.035;ov.set(Math.cos(a)*360,270,Math.sin(a)*320+60);ol.set(10,0,20);wp=ov;wl=ol}
     else if(p>=1){const a=time*.12;wp=ov.set(STADE.x+Math.cos(a)*70,48,STADE.z+Math.sin(a)*70);wl=ol.set(STADE.x+8,10,STADE.z-8)}
     else{wp=fp;wl=fl}
-    camPos.lerp(wp,.06);camLook.lerp(wl,.08);camera.position.copy(camPos);camera.lookAt(camLook);renderer.render(scene,camera)}
+    const kf=Math.min(1,dtc*2.4),kl=Math.min(1,dtc*3);camPos.lerp(wp,kf);camLook.lerp(wl,kl);camera.position.copy(camPos);camera.lookAt(camLook);renderer.render(scene,camera)}
   return{frame};
 }
-let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(document.getElementById('stage'));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(stage);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false)});
 
 /* ========== CALENDRIER ========== */
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -615,8 +678,8 @@ document.getElementById('qPlus').addEventListener('click',()=>{qty=Math.min(50,q
 const fName=document.getElementById('fName'),fQ=document.getElementById('fQuartier'),fTel=document.getElementById('fTel'),fNote=document.getElementById('fNote'),sumEl=document.getElementById('sum'),msg=document.getElementById('msg');
 const money=n=>n.toLocaleString('fr-FR')+' GNF';
 if(PRICE)document.getElementById('price').textContent=money(PRICE)+' le t-shirt';
-try{const s=JSON.parse(localStorage.getItem('rk-order')||'{}');fName.value=s.n||'';fQ.value=s.q||'';fTel.value=s.t||''}catch(e){}
-[fName,fQ,fTel,fNote].forEach(i=>i.addEventListener('input',()=>{summary();try{localStorage.setItem('rk-order',JSON.stringify({n:fName.value,q:fQ.value,t:fTel.value}))}catch(e){}}));
+try{localStorage.removeItem('rk-order')}catch(e){}
+[fName,fQ,fTel,fNote].forEach(i=>i.addEventListener('input',summary));
 function text(){return `Bonjour, je souhaite commander le t-shirt Randonnée Kamsar :\n• Couleur : ${color.n}\n• Taille : ${size}\n• Quantité : ${qty}${PRICE?`\n• Total : ${money(PRICE*qty)}`:''}\n• Nom : ${fName.value.trim()||'—'}\n• Quartier : ${fQ.value.trim()||'—'}\n• Téléphone : ${fTel.value.trim()||'—'}${fNote.value.trim()?`\n• Note : ${fNote.value.trim()}`:''}`}
 function summary(){sumEl.textContent=`${qty} × t-shirt ${color.n.toLowerCase()}, taille ${size}${PRICE?` · total ${money(PRICE*qty)}`:''}`}
 document.getElementById('order').addEventListener('submit',e=>{e.preventDefault();if(!fName.value.trim()){msg.textContent='Indiquez votre nom pour que l\'admin sache qui commande.';fName.focus();return}
@@ -628,31 +691,59 @@ paint();
 
 /* ========== BOUCLE ========== */
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(auto){const end=document.getElementById('steps').offsetTop+document.getElementById('steps').offsetHeight-innerHeight;if(scrollY<end-2)scrollBy(0,innerHeight*.32*dt);else setAuto(false)}
-  prog=readProg();updateHud();if(three&&visible)three.frame(reduce?0:ts/1000,prog);teeFrame(dt);requestAnimationFrame(loop)}
+  tourTick(dt);nav.classList.toggle('solid',scrollY>innerHeight*.6);
+  if(three&&visible&&!document.hidden)three.frame(reduce&&mode!=='tour'?0:ts/1000,mode==='tour'?prog:-1);teeFrame(dt);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
 /* ========== PHOTOTHÈQUE ========== */
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),more=document.getElementById('more');let cat='tout',shown=24,list=ALL;
 chips.innerHTML=Object.keys(LABELS).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==='tout'}">${LABELS[k]}<b>${k==='tout'?ALL.length:CATS[k].length}</b></button>`).join('');
-function render(){list=cat==='tout'?ALL:CATS[cat];grid.innerHTML=list.slice(0,shown).map((n,i)=>`<button type="button" data-i="${i}" aria-label="Agrandir la photo ${n}"><img src="photos/thumb/p${pad(n)}.jpg" alt="Randonnée Kamsar, photo ${n}" loading="lazy"></button>`).join('');more.style.display=shown<list.length?'':'none'}
+const ZIPS={dec5:{f:'randonnee-kamsar-5-decembre.zip',n:'5 déc.'},nov28:{f:'randonnee-kamsar-28-novembre-cite.zip',n:'28 nov. · Cité'},nov21:{f:'randonnee-kamsar-21-novembre-taigbe.zip',n:'21 nov. · Taïgbé'},nov14:{f:'randonnee-kamsar-14-novembre-kassmakoro.zip',n:'14 nov. · Kassmakoro'}};
+const ZCAT={rues:'dec5',eau:'dec5',terrain:'dec5',portraits:'dec5',cite:'nov28',taig:'nov21',kass:'nov14'};
+const dlEl=document.getElementById('dl');
+function renderDl(){const keys=cat==='tout'?Object.keys(ZIPS):[ZCAT[cat]];dlEl.innerHTML=keys.map(k=>`<a href="telechargements/${ZIPS[k].f}" download>⬇ Toutes les photos · ${ZIPS[k].n} <span>(zip)</span></a>`).join('')}
+function render(){list=cat==='tout'?ALL:CATS[cat];renderDl();grid.innerHTML=list.slice(0,shown).map((n,i)=>`<button type="button" data-i="${i}" aria-label="Agrandir la photo ${n}"><img src="photos/thumb/p${pad(n)}.jpg" alt="Randonnée Kamsar, photo ${n}" loading="lazy"></button>`).join('');more.style.display=shown<list.length?'':'none'}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;shown=24;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 more.addEventListener('click',()=>{shown+=24;render()});render();
 
 /* ========== VISIONNEUSE ========== */
-const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbC=document.getElementById('lbC'),lbPlay=document.getElementById('lbPlay');let srcs=[],idx=0,timer=null;
-const show=()=>{lbImg.src=srcs[idx];lbC.textContent=(idx+1)+' / '+srcs.length};
-const openLb=(a,i)=>{srcs=a;idx=i;show();lb.classList.add('open');document.getElementById('lbX').focus()};
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbC=document.getElementById('lbC'),lbPlay=document.getElementById('lbPlay'),lbDl=document.getElementById('lbDl'),lbMsg=document.getElementById('lbMsg');let srcs=[],nums=null,idx=0,timer=null,lbBack=null;
+const flash=t=>{lbMsg.textContent=t;lbMsg.style.display='block';clearTimeout(flash.t);flash.t=setTimeout(()=>lbMsg.style.display='none',2200)};
+const show=()=>{lbImg.src=srcs[idx];lbImg.alt=nums?`Randonnée Kamsar, photo ${nums[idx]}`:'Affiche Randonnée Kamsar';lbC.textContent=(idx+1)+' / '+srcs.length;lbDl.href=srcs[idx];lbDl.setAttribute('download',nums?`randonnee-kamsar-photo-${nums[idx]}.jpg`:srcs[idx].split('/').pop());document.getElementById('lbLink').style.display=nums?'':'none';if(nums)setUrl('photo-'+nums[idx],true)};
+const openLb=(a,i,n)=>{srcs=a;nums=n||null;idx=i;lbBack=currentRoute;show();lb.classList.add('open');document.getElementById('lbX').focus()};
+document.getElementById('lbLink').addEventListener('click',async()=>{const url=linkFor('photo-'+nums[idx]);try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Randonnée Kamsar',url});return}await navigator.clipboard.writeText(url);flash('Lien copié')}catch(e){flash(url)}});
 const stopPlay=()=>{clearInterval(timer);timer=null;lbPlay.textContent='▶ Diaporama'};
-const closeLb=()=>{lb.classList.remove('open');stopPlay()};const go=d=>{idx=(idx+d+srcs.length)%srcs.length;show()};
-grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(list.map(n=>`photos/full/p${pad(n)}.jpg`),+b.dataset.i)});
-document.querySelectorAll('.posters,.hon').forEach(g=>{const figs=[...g.querySelectorAll('figure')];figs.forEach((f,i)=>f.addEventListener('click',()=>openLb(figs.map(x=>x.dataset.src),i)))});
+const closeLb=()=>{lb.classList.remove('open');stopPlay();if(nums)setUrl(lbBack||'phototheque',true)};const go=d=>{idx=(idx+d+srcs.length)%srcs.length;show()};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(list.map(n=>`photos/full/p${pad(n)}.jpg`),+b.dataset.i,list)});
+document.querySelectorAll('.posters').forEach(g=>{const figs=[...g.querySelectorAll('figure')];figs.forEach((f,i)=>f.addEventListener('click',()=>openLb(figs.map(x=>x.dataset.src),i)))});
 const looks=[...document.querySelectorAll('#looks img')].map(i=>i.getAttribute('src'));document.getElementById('looks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(looks,+b.dataset.i)});
 document.getElementById('lbX').addEventListener('click',closeLb);
 document.getElementById('lbP').addEventListener('click',()=>{stopPlay();go(-1)});document.getElementById('lbN').addEventListener('click',()=>{stopPlay();go(1)});
 lbPlay.addEventListener('click',()=>{if(timer)stopPlay();else{timer=setInterval(()=>go(1),3000);lbPlay.textContent='❚❚ Pause'}});
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight'){stopPlay();go(1)}if(e.key==='ArrowLeft'){stopPlay();go(-1)}});
+/* ========== LIENS / PERMALIENS ========== */
+var currentRoute='';
+const PATHS=/(^|\.)randonneekamsar\.com$|\.vercel\.app$/.test(location.hostname);
+const ORIGIN=PATHS?location.origin:'https://randonneekamsar.com';
+const RMAP={'':'accueil',parcours:'accueil',calendrier:'calendrier',stats:'stats',boutique:'boutique',affiches:'affiches',phototheque:'photos',jeu:'jeu',rejoindre:'rejoindre'};
+const TITLES={'':'Randonnée Kamsar · Marche chaque samedi à 7h à Kamsar',parcours:'Parcours 3D',calendrier:'Calendrier',stats:'Statistiques',boutique:'Boutique t-shirts',affiches:'Affiches',phototheque:'Photothèque',jeu:'Jeu Kamsar Run',rejoindre:'Nous rejoindre'};
+function linkFor(r){return ORIGIN+'/'+r}
+function readRoute(){const raw=PATHS?location.pathname.replace(/^\/+|\/+$/g,''):location.hash.slice(1);return decodeURIComponent(raw).toLowerCase()}
+function setUrl(r,replace){try{const u=PATHS?('/'+r):(r?'#'+r:location.pathname+location.search);if((PATHS?location.pathname:location.hash)===(PATHS?u:(r?'#'+r:'')))return;history[replace?'replaceState':'pushState']({r},'',u)}catch(e){}
+  const t=r.startsWith('photo-')?`Photo ${r.slice(6)}`:TITLES[r];document.title=r&&t?`${t} · Randonnée Kamsar`:TITLES['']}
+function route(r,push,noScroll){r=r||'';
+  const m=r.match(/^photo-(\d+)$/);
+  if(m){const n=+m[1];if(n>=1&&n<=ALL.length){document.getElementById('photos').scrollIntoView();currentRoute='phototheque';openLb(ALL.map(k=>`photos/full/p${pad(k)}.jpg`),n-1,ALL);return}r='phototheque'}
+  if(!(r in RMAP))r='';
+  currentRoute=r;if(push!==undefined)setUrl(r,!push);else setUrl(r,true);
+  if(r==='parcours'&&mode!=='tour')startTour();
+  if(noScroll)return;const bh=reduce?'auto':'smooth';if(r===''||r==='parcours')scrollTo({top:0,behavior:bh});else{const el=document.getElementById(RMAP[r]);if(el)el.scrollIntoView({behavior:bh})}}
+document.querySelectorAll('[data-route]').forEach(a=>{const r=a.dataset.route;a.setAttribute('href',PATHS?'/'+r:(r?'#'+r:'#accueil'));a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(lb.classList.contains('open'))closeLb();route(r,true)})});
+addEventListener(PATHS?'popstate':'hashchange',()=>{const r=readRoute();if(!r.startsWith('photo-')&&lb.classList.contains('open')){lb.classList.remove('open');stopPlay()}route(r,undefined)});
+const spy=new IntersectionObserver(es=>{if(lb.classList.contains('open'))return;es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;let r=Object.keys(RMAP).find(k=>RMAP[k]===id&&k!=='parcours');if(id==='accueil')r=mode==='tour'?'parcours':'';if(r!==undefined&&r!==currentRoute){currentRoute=r;setUrl(r,true)}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.values(RMAP).forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+{const r0=readRoute();if(r0)setTimeout(()=>route(r0,undefined),60)}
 let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){stopPlay();go(dx<0?1:-1)}sx=null});
 }
 </script>
