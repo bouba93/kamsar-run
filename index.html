@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randonnée Kamsar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&family=DM+Sans:wght@400;500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, sportif, communautaire — un samedi matin à Kamsar.
+   IDEA: la carte de Kamsar en 3D sur laquelle on marche le parcours en défilant.
+   PICTURE: presqu'île de Kamsar au lever du soleil : estuaire du Rio Nunez, port CBG, quartiers, stade, château d'eau, marcheurs.
+   COLOUR and TYPE: vert forêt profond, or du logo, rouge latérite ; Montserrat italique noire + DM Sans + Kaushan Script pour la devise.
+   LAYOUT: scène 3D épinglée avec étapes, puis bandes pleine largeur : calendrier, stats, honneur, boutique 3D, photos, rejoindre. */
+:root{color-scheme:dark;--bg:#0a2618;--bg2:#0f3322;--card:#14402b;--ink:#f4f1e6;--mute:#b9c9b5;--gold:#f0b828;--gold2:#ffd65a;--rouge:#c8562a;--wa:#25d366;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-style:italic;font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#13210f;font:800 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:rgba(10,38,24,.55);color:var(--ink)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#06281a}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.scroll{overflow-x:auto}.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px);background:linear-gradient(rgba(6,26,16,.85),rgba(6,26,16,0));transition:background .3s}
+.nav.solid{background:rgba(8,32,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 italic 18px Montserrat,sans-serif;flex:none}
+.nav .brand img{width:46px;height:46px}
+.nav .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav .links a{flex:none;padding:10px 11px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.nav .links a:hover{background:rgba(255,255,255,.1)}.nav .links a.nshop{color:var(--gold2)}
+@media(max-width:1000px){.nav .brand span{display:none}}
+@media(max-width:700px){.nav .links a{padding:10px 8px;font-size:14px}}
+</style>
+<nav class="nav" id="nav">
+  <a class="brand" href="#accueil"><img src="img/logo.png" alt="Logo Randonnée Kamsar"><span>Randonnée Kamsar</span></a>
+  <div class="links">
+    <a href="#parcours">Parcours</a><a href="#calendrier">Calendrier</a><a href="#stats">Stats</a><a class="nshop" href="#boutique">Boutique</a><a href="#photos">Photos</a><a href="#rejoindre">Rejoindre</a>
+  </div>
+</nav>
+
+<style>
+.sim{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1b3a26 url(photos/full/p44.jpg) center/cover}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,16,.72),rgba(6,26,16,0) 55%),linear-gradient(0deg,rgba(6,26,16,.5),rgba(6,26,16,0) 35%)}
+.track{position:relative;margin-top:-100vh;margin-top:-100svh;z-index:2;pointer-events:none}
+.track a,.track button{pointer-events:auto}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px max(5vw,16px) 64px}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(240,184,40,.16);border:1px solid rgba(240,184,40,.5);color:var(--gold2);font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(46px,9vw,112px);margin:18px 0 0;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero h1 em{color:var(--gold)}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:36ch;margin:18px 0 28px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.scrollhint{margin-top:40px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.scrollhint i{width:22px;height:34px;border:2px solid var(--mute);border-radius:12px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:sh 1.6s infinite}
+@keyframes sh{to{transform:translateY(10px);opacity:0}}
+.step{min-height:110vh;display:flex;align-items:center;padding:90px max(5vw,16px)}
+.card{width:min(400px,100%);background:rgba(8,32,20,.84);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);pointer-events:auto}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .in{padding:18px 20px 20px}.card .tag{font:800 italic 13px Montserrat,sans-serif;color:var(--gold)}
+.card h3{font-size:26px;margin:6px 0 8px}.card p{margin:0;color:var(--mute);font-size:15.5px}
+.step:nth-child(odd) .card{margin-left:auto}
+.maplinks{position:absolute;top:76px;right:max(4vw,14px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.maplinks a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(6,26,16,.82);border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none}
+.maplinks small{font-size:12px;color:var(--mute);background:rgba(6,26,16,.7);padding:2px 10px;border-radius:999px}
+.hud{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 24px));z-index:3;background:rgba(6,26,16,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 16px 14px;opacity:0;transition:opacity .4s;pointer-events:none}
+.hud.on{opacity:1;pointer-events:auto}
+.hud .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:center}
+.hud .k{font-size:12.5px;color:var(--mute)}
+.hud .v{font:900 italic clamp(20px,3vw,28px)/1.1 Montserrat,sans-serif;white-space:nowrap}
+.hud .v small{font-size:.55em;color:var(--gold);margin-left:3px}
+.hud button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--gold2);font:800 14px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.bar{position:relative;height:8px;margin-top:12px;border-radius:4px;background:rgba(255,255,255,.12)}
+.bar b{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--rouge))}
+.bar i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#0a2618;border:2px solid var(--gold)}
+@media(max-width:600px){.hud .row{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.hud .x{display:none}.step{align-items:flex-start;padding-top:80px}.step .card{margin:0 auto!important}.maplinks{top:70px}.maplinks small{display:none}}
+</style>
+<section class="sim" id="accueil">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="Carte 3D de Kamsar avec le parcours de la randonnée"></canvas>
+    <div class="shade"></div>
+    <div class="maplinks">
+      <a href="https://www.google.com/maps/place/Kamsar,+Guin%C3%A9e/@10.655,-14.605,13z" target="_blank" rel="noopener">📍 Kamsar sur Google Maps</a>
+      <small>Carte 3D illustrée · positions indicatives</small>
+    </div>
+    <div class="hud" id="hud">
+      <div class="row">
+        <div><div class="k">Distance</div><div class="v" id="hDist">0,00<small>km</small></div></div>
+        <div><div class="k">Heure</div><div class="v" id="hTime">7h00</div></div>
+        <div class="x"><div class="k">Vitesse moy.</div><div class="v">5,5<small>km/h</small></div></div>
+        <div class="x"><div class="k">Marcheurs</div><div class="v">62</div></div>
+        <button id="auto" type="button" aria-pressed="false">▶ Auto</button>
+      </div>
+      <div class="bar" id="bar"><b id="barFill"></b></div>
+    </div>
+  </div>
+  <div class="track">
+    <div class="hero">
+      <div>
+        <span class="kicker">● Chaque samedi à 7h00</span>
+        <h1>Randonnée<br><em>Kamsar</em></h1>
+        <p>On marche ensemble, on reste en forme. Survolez Kamsar en 3D puis faites le parcours avec nous, pas à pas.</p>
+        <div class="cta">
+          <a class="btn" href="#parcours">Lancer la randonnée</a>
+          <a class="btn ghost" href="#boutique">La boutique</a>
+        </div>
+        <div class="scrollhint"><i></i>Faites défiler pour marcher</div>
+      </div>
+    </div>
+    <div id="parcours"></div>
+    <div id="steps"></div>
+  </div>
+</section>
+
+<style>
+.cal .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
+.count b{display:block;font:900 italic clamp(34px,5vw,56px)/1 Montserrat,sans-serif;color:var(--gold)}
+.count span{font-size:13px;color:var(--mute)}
+.dates{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dates span{padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px;white-space:nowrap}
+.dates span:first-child{background:var(--gold);color:#13210f;border-color:var(--gold)}
+.meet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.meet h3{font-size:24px;margin-bottom:8px}.meet p{color:var(--mute);margin:0 0 16px}
+@media(max-width:800px){.cal .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cal" id="calendrier">
+  <div class="wrap top">
+    <div>
+      <h2>Prochaine randonnée : samedi à 7h00</h2>
+      <p class="lede" id="nextLabel">Le rendez-vous est le même chaque semaine.</p>
+      <div class="count" aria-live="polite"><div><b id="cJ">0</b><span>jours</span></div><div><b id="cH">0</b><span>heures</span></div><div><b id="cM">0</b><span>minutes</span></div><div><b id="cS">0</b><span>secondes</span></div></div>
+      <div class="dates" id="dates"></div>
+    </div>
+    <div class="meet">
+      <h3>Le lieu de départ</h3>
+      <p>Le point de rendez-vous de chaque samedi est annoncé par les organisateurs dans le groupe WhatsApp Randonnée Kamsar.</p>
+      <a class="btn wa" href="https://chat.whatsapp.com/EgP8pQhBjIy5EKX7rePIVp" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.big .k{color:var(--mute);font-size:14px}
+.big .n{font:900 italic clamp(40px,5vw,60px)/1 Montserrat,sans-serif;margin:8px 0 6px;white-space:nowrap}
+.big .n small{font-size:.4em;color:var(--gold);margin-left:4px}
+.big .d{font-size:14px;color:var(--gold2)}
+.gender .g{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:14px}
+.gender .g span:first-child{background:var(--gold)}.gender .g span:last-child{background:#f07aa8}
+.gender .lg{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:var(--mute)}
+.chartbox{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 12px}
+.chartbox h3{font-size:22px}.chartbox p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:320px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hist{margin-top:26px;width:100%;border-collapse:collapse;font-size:15px}
+.hist th,.hist td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.hist th:first-child,.hist td:first-child{text-align:left}.hist th{color:var(--mute);font-weight:500;font-size:13px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="stats">
+  <div class="wrap">
+    <h2>62 marcheurs le 5 décembre : record égalé</h2>
+    <p class="lede">6,32 km parcourus en 1h27. Le groupe compte en moyenne 55 marcheurs par sortie depuis la première étape du 31 octobre.</p>
+    <div class="grid4">
+      <div class="big gender"><div class="k">Participants</div><div class="n">62</div><div class="g"><span style="width:71%"></span><span style="width:29%"></span></div><div class="lg"><span>44 hommes</span><span>18 femmes</span></div></div>
+      <div class="big"><div class="k">Distance</div><div class="n">6,32<small>km</small></div><div class="d">+1,07 km vs 28 nov.</div></div>
+      <div class="big"><div class="k">Durée</div><div class="n">1h27</div><div class="d">+27 min vs 28 nov.</div></div>
+      <div class="big"><div class="k">Vitesse moyenne</div><div class="n">5,5<small>km/h</small></div><div class="d">+0,2 km/h vs 28 nov.</div></div>
+    </div>
+    <div class="chartbox">
+      <h3>Évolution des marcheurs</h3>
+      <p>Participants à chaque étape. Touchez ou survolez un point.</p>
+      <div class="fig" id="evo"><svg id="evoSvg" role="img" aria-label="Courbe du nombre de participants par étape"></svg></div>
+    </div>
+    <div class="scroll">
+      <table class="hist">
+        <thead><tr><th>Étape</th><th>Participants</th><th>Distance</th><th>Durée</th><th>Vitesse moy.</th></tr></thead>
+        <tbody id="histBody"></tbody>
+      </table>
+    </div>
+    <p class="note">Chiffres relevés par les organisateurs. Distances et durées disponibles depuis le 28 novembre.</p>
+  </div>
+</section>
+
+<style>
+.shopband{background:radial-gradient(120% 90% at 30% 30%,#1b5a3a,#0a2618 70%);overflow:hidden}
+.shop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+.tee3d{position:relative;height:clamp(380px,48vw,560px);perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.tee3d:active{cursor:grabbing}
+.tee3d .ring{position:absolute;left:50%;bottom:6%;width:70%;height:70px;transform:translateX(-50%) rotateX(72deg);border-radius:50%;border:2px dashed rgba(240,184,40,.45);animation:spinring 14s linear infinite}
+@keyframes spinring{to{transform:translateX(-50%) rotateX(72deg) rotate(360deg)}}
+.tee3d .shadow{position:absolute;left:50%;bottom:7%;width:46%;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 70%);animation:shd 3.2s ease-in-out infinite}
+@keyframes shd{50%{transform:translateX(-50%) scale(.82);opacity:.7}}
+.float{position:absolute;inset:0 0 14% 0;display:grid;place-items:center;animation:flt 3.2s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-16px)}}
+.spin{position:relative;width:min(78%,400px);aspect-ratio:400/440;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{transform:translateZ(2px)}.face.back{transform:rotateY(180deg) translateZ(2px)}
+.face svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 26px rgba(0,0,0,.35))}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:sp 4s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:0;transform:translateY(10px) scale(.5)}50%{opacity:1;transform:translateY(-20px) scale(1)}}
+.viewbtns{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:8px}
+.viewbtns button,.pill{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(10,38,24,.7);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.viewbtns button[aria-pressed=true]{border-color:var(--gold);color:var(--gold2)}
+.prod h3{font-size:clamp(26px,3vw,34px)}
+.price{font:900 italic 20px Montserrat,sans-serif;color:var(--gold2);margin:8px 0 0}
+.lbl{display:block;font-weight:700;font-size:14px;margin:20px 0 8px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer;position:relative}
+.sw button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,184,40,.35)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:52px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Montserrat,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--gold);color:#13210f;border-color:var(--gold)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{width:40px;text-align:center;font:800 18px Montserrat,sans-serif}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.fields label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.fields input,.fields textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b2a1b;color:var(--ink);font:16px "DM Sans",sans-serif}
+.fields .full{grid-column:1/-1}.fields textarea{min-height:70px;resize:vertical}
+.sum{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.25);border:1px dashed rgba(240,184,40,.45);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.msg{font-size:14px;color:var(--gold2);min-height:1.4em;margin-top:8px}
+.how{font-size:13.5px;color:var(--mute);margin-top:6px}
+.looks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:6px}
+.looks button{flex:0 0 auto;width:clamp(150px,22vw,230px);padding:0;border:0;border-radius:14px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in;background:var(--card)}
+.looks img{width:100%;aspect-ratio:3/4;object-fit:cover}
+@media(max-width:860px){.shop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band shopband" id="boutique">
+  <div class="wrap">
+    <h2>La boutique : le t-shirt officiel</h2>
+    <p class="lede">Le logo Randonnée Kamsar devant, la devise au dos et le sapin KAMSAR sur la manche. Faites tourner le t-shirt, choisissez votre couleur et commandez en un clic.</p>
+    <div class="shop">
+      <div class="tee3d" id="tee3d" aria-label="T-shirt en 3D, faites glisser pour le tourner">
+        <div class="ring"></div><div class="shadow"></div>
+        <div class="float"><div class="spin" id="spin">
+          <div class="face front"><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#teeShape" class="tfill"/><use href="#teeShade"/><image href="img/logo.png" x="118" y="118" width="164" height="164"/><use href="#teeSleeveR" class="sleeveLogo" transform="translate(338 112) rotate(28) scale(.55)"/></svg></div>
+          <div class="face back"><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#teeShape" class="tfill"/><use href="#teeShade"/><g class="motto" transform="rotate(-8 200 140)"><text x="200" y="128" text-anchor="middle" font-family="Kaushan Script, cursive" font-size="30">Marchons ensemble,</text><text x="212" y="164" text-anchor="middle" font-family="Kaushan Script, cursive" font-size="30">restons en forme</text><path d="M128 184 Q220 168 300 172" fill="none" stroke-width="5" stroke-linecap="round" class="swoosh"/></g></svg></div>
+        </div></div>
+        <i class="spark" style="left:16%;top:22%"></i><i class="spark" style="left:82%;top:30%;animation-delay:1.3s"></i><i class="spark" style="left:72%;top:72%;animation-delay:2.4s"></i><i class="spark" style="left:24%;top:66%;animation-delay:.7s"></i>
+        <div class="viewbtns"><button type="button" id="vFront" aria-pressed="true">Devant</button><button type="button" id="vBack" aria-pressed="false">Dos</button><button type="button" id="vSpin" aria-pressed="true">⟳ Tourner</button></div>
+      </div>
+      <form class="prod" id="order" novalidate>
+        <h3>T-shirt Randonnée Kamsar</h3>
+        <p class="price" id="price">Prix communiqué par l'administrateur</p>
+        <span class="lbl">Couleur : <span id="colName">Noir</span></span>
+        <div class="sw" id="sw" role="group" aria-label="Couleur du t-shirt"></div>
+        <span class="lbl">Taille</span>
+        <div class="sizes" id="sizes" role="group" aria-label="Taille"></div>
+        <span class="lbl">Quantité</span>
+        <div class="qty"><button type="button" id="qMinus" aria-label="Moins">−</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="Plus">+</button></div>
+        <div class="fields">
+          <label>Votre nom<input id="fName" autocomplete="name" required></label>
+          <label>Quartier<input id="fQuartier"></label>
+          <label class="full">Téléphone WhatsApp<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+          <label class="full">Note (facultatif)<textarea id="fNote" placeholder="Ex. : livraison au départ de la randonnée samedi"></textarea></label>
+        </div>
+        <div class="sum" id="sum"></div>
+        <div class="acts">
+          <button class="btn wa" type="submit">Commander sur WhatsApp</button>
+          <button class="btn ghost" type="button" id="copy">Copier la commande</button>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+        <p class="how" id="how">Le groupe WhatsApp est réservé aux annonces : votre commande est envoyée en message privé à un administrateur de Randonnée Kamsar.</p>
+      </form>
+    </div>
+    <div class="looks" id="looks">
+      <button type="button" data-i="0"><img src="shop/blanc-face.jpg" alt="T-shirt blanc porté, devant" loading="lazy"></button>
+      <button type="button" data-i="1"><img src="shop/blanc-dos.jpg" alt="T-shirt blanc porté, dos" loading="lazy"></button>
+      <button type="button" data-i="2"><img src="shop/blanc-manche.jpg" alt="Manche du t-shirt blanc avec le logo KAMSAR" loading="lazy"></button>
+      <button type="button" data-i="3"><img src="shop/noir-face.jpg" alt="T-shirt noir porté, devant" loading="lazy"></button>
+      <button type="button" data-i="4"><img src="shop/noir-dos.jpg" alt="T-shirt noir porté, dos" loading="lazy"></button>
+      <button type="button" data-i="5"><img src="shop/noir-manche.jpg" alt="Manche du t-shirt noir avec le logo KAMSAR" loading="lazy"></button>
+    </div>
+    <p class="note">Visuels de présentation des modèles blanc et noir. Les modèles bleu et jaune reprennent les mêmes motifs.</p>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="teeShape" d="M140 30 Q200 74 260 30 L332 56 Q370 84 396 128 L346 168 L316 144 L318 412 Q200 432 82 412 L84 144 L54 168 L4 128 Q30 84 68 56 Z"/>
+      <linearGradient id="shG" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+      <g id="teeShade"><use href="#teeShape" fill="url(#shG)"/><path d="M140 30 Q200 74 260 30" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10"/><path d="M84 144 Q96 280 92 400 M316 144 Q304 280 308 400" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="6"/><path d="M68 56 L84 144 M332 56 L316 144" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/></g>
+      <g id="teeSleeveR"><path d="M0 10 L10 -14 L20 10 Z M14 10 L26 -22 L38 10 Z M32 10 L42 -12 L52 10 Z" class="slTree"/><path d="M-4 16 Q26 0 56 16" fill="none" stroke-width="4" class="slTree2"/><text x="26" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" class="slTxt">KAMSAR</text></g>
+    </defs>
+  </svg>
+</section>
+
+<style>
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;align-items:start}
+.posters figure{margin:0;cursor:zoom-in}
+.posters img{width:100%;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.posters figure:hover img{transform:translateY(-6px) rotate(-.6deg)}
+.posters figcaption{margin-top:10px;font-weight:700}.posters figcaption span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+@media(max-width:800px){.posters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="band alt" id="affiches">
+  <div class="wrap">
+    <h2>Les affiches de la semaine</h2>
+    <p class="lede">Les chiffres de chaque sortie, prêts à partager.</p>
+    <div class="posters">
+      <figure data-src="img/stats-5-dec.jpg"><img src="img/stats-5-dec.jpg" alt="Affiche des stats du 5 décembre" loading="lazy"><figcaption>Stats du jour<span>Samedi 5 décembre</span></figcaption></figure>
+      <figure data-src="img/evolution.jpg"><img src="img/evolution.jpg" alt="Affiche de l'évolution des marcheurs sur 6 étapes" loading="lazy"><figcaption>Évolution des marcheurs<span>Étapes 1 à 6</span></figcaption></figure>
+      <figure data-src="img/stats-28-nov.jpg"><img src="img/stats-28-nov.jpg" alt="Affiche des stats du 28 novembre" loading="lazy"><figcaption>Stats du jour<span>Samedi 28 novembre</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.chips button b{color:var(--gold);margin-left:6px}
+.chips button[aria-pressed=true]{background:var(--gold);color:#13210f;border-color:var(--gold)}.chips button[aria-pressed=true] b{color:#13210f}
+.masonry{columns:4 240px;column-gap:12px;margin-top:22px}
+.masonry button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;break-inside:avoid;transition:transform .25s,box-shadow .25s}
+.masonry button:hover{transform:perspective(800px) rotateX(3deg) translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.4)}
+.masonry img{width:100%;height:auto}
+.more{display:flex;justify-content:center;margin-top:18px}
+</style>
+<section class="band" id="photos">
+  <div class="wrap">
+    <h2>La photothèque</h2>
+    <p class="lede">Les photos des sorties du 14 novembre à Kassmakoro, du 21 novembre à Taïgbé, du 28 novembre dans la cité et du 5 décembre, retouchées et signées Randonnée Kamsar. Touchez une photo pour l'agrandir.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filtrer les photos"></div>
+    <div class="masonry" id="grid"></div>
+    <div class="more"><button class="btn ghost" id="more" type="button">Afficher plus de photos</button></div>
+  </div>
+</section>
+
+<style>
+.join .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.join .when{font:900 italic clamp(56px,10vw,120px)/.95 Montserrat,sans-serif;color:var(--gold);margin-top:22px}
+.join .when span{display:block;font-size:.36em;color:var(--ink);margin-bottom:6px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tip h3{font-size:22px;margin-bottom:8px}.tip p{margin:0;color:var(--mute)}
+.join img.ph{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+@media(max-width:800px){.join .top,.tips{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt join" id="rejoindre">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Venez marcher avec nous</h2>
+        <p class="lede">La randonnée est ouverte à tous : jeunes, parents, enfants, débutants ou habitués. On avance au rythme du groupe, dans la bonne humeur.</p>
+        <div class="when"><span>Chaque samedi</span>7h00</div>
+        <p class="lede">Rejoignez le groupe WhatsApp pour recevoir le lieu de départ et les annonces de la semaine.</p>
+        <p style="margin-top:18px"><a class="btn wa" href="https://chat.whatsapp.com/EgP8pQhBjIy5EKX7rePIVp" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp</a></p>
+      </div>
+      <img class="ph" src="photos/full/p73.jpg" alt="Photo de groupe de la Randonnée Kamsar au terrain" loading="lazy">
+    </div>
+    <div class="tips">
+      <div class="tip"><h3>À prévoir</h3><p>Une gourde d'eau, de bonnes baskets et une casquette pour le soleil.</p></div>
+      <div class="tip"><h3>Le rythme</h3><p>Environ 5 à 6 km de marche, autour de 5 km/h, avec des pauses photo en route.</p></div>
+      <div class="tip"><h3>L'esprit</h3><p>Porter le t-shirt Randonnée Kamsar, encourager les autres et finir ensemble.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px}
+footer .b{display:flex;align-items:center;gap:12px;color:var(--ink);font:900 italic 18px Montserrat,sans-serif}
+footer img{width:52px;height:52px}
+</style>
+<footer>
+  <div class="b"><img src="img/logo.png" alt="">Randonnée Kamsar</div>
+  <div>Marchons ensemble, restons en forme · Chaque samedi à 7h00</div>
+</footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,14,8,.94);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb button{position:absolute;min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(20,64,43,.85);color:var(--ink);font-size:22px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:14px;top:50%;transform:translateY(-50%)}.lb .n{right:14px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;color:var(--mute);font-size:14px}
+.lb .ct button{position:static;border-radius:999px;font-size:14px;padding:0 16px;font-weight:700}
+.tip-evo{position:absolute;pointer-events:none;background:#0a2618;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-120%);display:none}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" type="button" aria-label="Fermer">✕</button>
+  <button class="p" id="lbP" type="button" aria-label="Précédente">‹</button>
+  <button class="n" id="lbN" type="button" aria-label="Suivante">›</button>
+  <div class="ct"><span id="lbC"></span><button id="lbPlay" type="button">▶ Diaporama</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ========== CONFIG ========== */
+const ADMIN_WA = '224625103529';      // numéro WhatsApp de l'administrateur, format international sans + (ex. 224620000000)
+const PRICE = null;       // prix du t-shirt en GNF, ex. 100000 ; null = communiqué par l'admin
+const GROUP = 'https://chat.whatsapp.com/EgP8pQhBjIy5EKX7rePIVp';
+
+/* ========== DONNÉES ========== */
+const pad=n=>String(n).padStart(2,'0');
+const STEPS=[
+  {tag:'7h00 · Départ',title:'Le rassemblement',text:'Le groupe se forme au petit matin dans les quartiers. T-shirts noirs et blancs, gourdes à la main : c\'est parti.',img:44},
+  {tag:'Km 1,5 · Les quartiers',title:'À travers Kamsar',text:'On traverse la ville sur la latérite rouge, sous les fils électriques et les manguiers.',img:13},
+  {tag:'Km 3 · Au bord de l\'eau',title:'Les pirogues',text:'Pause photo devant les pirogues peintes, face à la mangrove et à l\'estuaire du Rio Nunez.',img:27},
+  {tag:'Km 4,5 · Le soleil se lève',title:'La lumière dorée',text:'Le soleil se lève sur l\'estuaire. On garde la cadence autour de 5,5 km/h.',img:58},
+  {tag:'8h27 · Arrivée',title:'Au stade',text:'6,32 km plus tard, tout le monde se retrouve au terrain, près du château d\'eau, pour la photo de groupe.',img:75},
+];
+const EVO=[{e:1,d:'31 oct.',p:49},{e:2,d:'7 nov.',p:62},{e:3,d:'14 nov.',p:43,l:'Kassmakoro'},{e:4,d:'21 nov.',p:60,l:'Taïgbé'},{e:5,d:'28 nov.',p:54,l:'Gazon',km:'5,25 km',t:'1h00',v:'5,3 km/h'},{e:6,d:'5 déc.',p:62,km:'6,32 km',t:'1h27',v:'5,5 km/h'}];
+const CATS={rues:[1,2,3,5,9,11,13,14,15,17,18,19,20,21,22,23,24,25,26,32,33,34,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],eau:[7,8,10,27,28,29,30,31,35,36,37,38,40,88,89],terrain:[66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87],portraits:[4,6,12,16,39,41],cite:Array.from({length:20},(_,i)=>i+90),kass:Array.from({length:19},(_,i)=>i+110),taig:Array.from({length:20},(_,i)=>i+129)};
+const LABELS={tout:'Tout',cite:'28 nov. · Dans la cité',kass:'14 nov. · Kassmakoro',taig:'21 nov. · Taïgbé',rues:'5 déc. · Dans les rues',eau:'5 déc. · Au bord de l\'eau',terrain:'5 déc. · Au terrain',portraits:'5 déc. · Portraits'};
+const ALL=Array.from({length:148},(_,i)=>i+1);
+const COLORS=[{k:'blanc',n:'Blanc',c:'#f4f3ef',ink:'#16553a',sw:'#e8a91a',sl:'#16553a'},{k:'noir',n:'Noir',c:'#1b1c1e',ink:'#ffffff',sw:'#f0b828',sl:'#2f8a3c'},{k:'bleu',n:'Bleu',c:'#1f55c4',ink:'#ffffff',sw:'#f0b828',sl:'#ffffff'},{k:'jaune',n:'Jaune',c:'#f2c230',ink:'#14492f',sw:'#14492f',sl:'#14492f'}];
+const SIZES=['S','M','L','XL','XXL','3XL'];
+
+/* ========== ÉTAPES ========== */
+document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<div class="step"><article class="card"><img src="photos/thumb/p${pad(s.img)}.jpg" alt="" loading="lazy"><div class="in"><div class="tag">${s.tag}</div><h3>${s.title}</h3><p>${s.text}</p></div></article></div>`).join('');
+const bar=document.getElementById('bar');
+STEPS.forEach((s,i)=>{const t=document.createElement('i');t.style.left=(i/(STEPS.length-1)*100)+'%';bar.appendChild(t)});
+const stepNodes=[...document.querySelectorAll('.step')];
+let prog=-1;
+function readProg(){const vh=innerHeight,mid=scrollY+vh/2,c=n=>n.getBoundingClientRect().top+scrollY+n.offsetHeight/2;
+  const a=c(stepNodes[0]),b=c(stepNodes[stepNodes.length-1]),heroEnd=a-vh*.6;
+  if(mid<heroEnd)return -1+Math.max(0,(mid-vh/2)/(heroEnd-vh/2));return Math.min(1,Math.max(0,(mid-a)/(b-a)))}
+const hud=document.getElementById('hud'),hDist=document.getElementById('hDist'),hTime=document.getElementById('hTime'),barFill=document.getElementById('barFill'),nav=document.getElementById('nav'),calSec=document.getElementById('calendrier');
+function updateHud(){const p=Math.max(0,prog);
+  hud.classList.toggle('on',prog>-0.15&&scrollY<calSec.offsetTop-innerHeight*.5);
+  hDist.innerHTML=(6.32*p).toFixed(2).replace('.',',')+'<small>km</small>';
+  const m=Math.round(87*p);hTime.textContent=(7+Math.floor(m/60))+'h'+pad(m%60);
+  barFill.style.width=(p*100)+'%';nav.classList.toggle('solid',scrollY>innerHeight*.6)}
+const autoBtn=document.getElementById('auto');let auto=false,last=0;
+function setAuto(v){auto=v;autoBtn.setAttribute('aria-pressed',v);autoBtn.textContent=v?'❚❚ Pause':'▶ Auto'}
+autoBtn.addEventListener('click',()=>setAuto(!auto));
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,ev=>{if(auto&&ev.target!==autoBtn)setAuto(false)},{passive:true}));
+
+/* ========== CARTE 3D DE KAMSAR ========== */
+const canvas=document.getElementById('c');let three=null;
+if(window.THREE){try{three=buildScene()}catch(e){console.warn(e);three=null}}
+function buildScene(){
+  const T=THREE,LY=1.2;
+  const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  const scene=new T.Scene();
+  const sky=document.createElement('canvas');sky.width=4;sky.height=256;const sg=sky.getContext('2d'),gr=sg.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,'#33577a');gr.addColorStop(.5,'#c7906c');gr.addColorStop(.8,'#f6c36e');gr.addColorStop(1,'#f9dc9a');sg.fillStyle=gr;sg.fillRect(0,0,4,256);
+  scene.background=new T.CanvasTexture(sky);scene.fog=new T.Fog(0xe9b878,180,620);
+  const camera=new T.PerspectiveCamera(50,1,.5,2000);
+  scene.add(new T.HemisphereLight(0xffe2b0,0x2f4a26,.78));
+  const sun=new T.DirectionalLight(0xffcf8a,1.05);sun.position.set(300,90,-120);scene.add(sun);
+  const sunDisc=new T.Mesh(new T.SphereGeometry(22,24,16),new T.MeshBasicMaterial({color:0xfff0b8,fog:false}));sunDisc.position.set(700,60,-260);scene.add(sunDisc);
+  // eau
+  const water=new T.Mesh(new T.PlaneGeometry(2400,2400),new T.MeshStandardMaterial({color:0x3f7f8a,roughness:.3,metalness:.15}));water.rotation.x=-Math.PI/2;water.position.y=.2;scene.add(water);
+  // presqu'île (côte illustrée : océan à l'ouest, estuaire du Rio Nunez au nord)
+  const COAST=[[-150,250],[-162,170],[-158,90],[-150,30],[-138,-25],[-115,-70],[-85,-105],[-45,-125],[0,-126],[30,-112],[62,-100],[100,-96],[140,-88],[190,-84],[260,-92],[330,-96],[330,250]];
+  const inside=(x,z,P=COAST)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,zi]=P[i],[xj,zj]=P[j];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
+  const mkLand=(P,color)=>{const s=new T.Shape();P.forEach(([x,z],i)=>i?s.lineTo(x,-z):s.moveTo(x,-z));const g=new T.ExtrudeGeometry(s,{depth:LY,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:1,flatShading:true}));scene.add(m);return m};
+  mkLand(COAST,0x8e9152);
+  const TAIDI=[[150,-150],[190,-160],[225,-148],[215,-128],[170,-124]];mkLand(TAIDI,0x3f6b35);
+  // plage ouest
+  const beach=new T.Mesh(new T.PlaneGeometry(14,260),new T.MeshStandardMaterial({color:0xe2c48a}));beach.rotation.x=-Math.PI/2;beach.rotation.z=-.06;beach.position.set(-152,LY+.05,80);scene.add(beach);
+  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const m4=new T.Matrix4(),q=new T.Quaternion(),sc=new T.Vector3(),v=new T.Vector3(),c=new T.Color(),Y=new T.Vector3(0,1,0);
+  const box=(w,h,d,col,x,z,ry=0,y=LY)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:col,flatShading:true}));m.position.set(x,y+h/2,z);m.rotation.y=ry;scene.add(m);return m};
+  // zones réservées
+  const PLANT={x0:-5,x1:130,z0:-100,z1:-40},CITE={x0:-120,x1:-25,z0:-95,z1:-35},STADE={x:25,z:95},MARKET={x:-40,z:40},AIR={x:215,z:130};
+  const inRect=(x,z,r,m=0)=>x>r.x0-m&&x<r.x1+m&&z>r.z0-m&&z<r.z1+m;
+  // routes (latérite)
+  const roadM=new T.MeshStandardMaterial({color:0xb7572c,roughness:1});
+  const road=(x1,z1,x2,z2,w=5)=>{const L=Math.hypot(x2-x1,z2-z1),m=new T.Mesh(new T.BoxGeometry(w,.15,L),roadM);m.position.set((x1+x2)/2,LY+.08,(z1+z2)/2);m.rotation.y=Math.atan2(x2-x1,z2-z1);scene.add(m)};
+  for(let x=-110;x<=110;x+=28)road(x,-30,x,235,x%56?3.2:5);
+  for(let z=-20;z<=230;z+=28)road(-140,z,140,z,z%56?3.2:5);
+  road(140,40,320,40,6);road(-120,-30,120,-30,6);
+  // maisons des quartiers
+  const H=[];for(let x=-134;x<136;x+=7)for(let z=-26;z<240;z+=7){if(!inside(x,z)||!inside(x-8,z)||rnd()<.32)continue;if(Math.hypot(x-STADE.x,z-STADE.z)<32||Math.hypot(x-MARKET.x,z-MARKET.z)<16)continue;
+    const gx=((x+140)%28+28)%28,gz=((z+20)%28+28)%28;if(gx<4||gz<4)continue;H.push([x+rnd()*1.5,z+rnd()*1.5,rnd()*.3])}
+  const wallM=new T.InstancedMesh(new T.BoxGeometry(5,3,4.4),new T.MeshStandardMaterial({flatShading:true}),H.length);
+  const roofM=new T.InstancedMesh(new T.ConeGeometry(4.2,1.8,4),new T.MeshStandardMaterial({flatShading:true}),H.length);
+  const WC=[0xe9d3a4,0xd9b98a,0xf0e6d0,0xe2a97a,0xcfd6c4,0xe8c27a],RC=[0x8a4a30,0x9a5a3a,0x7c6f62,0xa36a3a];
+  H.forEach(([x,z,r],i)=>{q.setFromAxisAngle(Y,r);m4.compose(v.set(x,LY+1.5,z),q,sc.set(1,1,1));wallM.setMatrixAt(i,m4);c.set(WC[i%6]);wallM.setColorAt(i,c);q.setFromAxisAngle(Y,r+Math.PI/4);m4.compose(v.set(x,LY+3.9,z),q,sc.set(1,1,1));roofM.setMatrixAt(i,m4);c.set(RC[i%4]);roofM.setColorAt(i,c)});
+  scene.add(wallM,roofM);
+  // cité CBG : villas espacées
+  for(let x=CITE.x0+8;x<CITE.x1;x+=16)for(let z=CITE.z0+10;z<CITE.z1;z+=16){if(!inside(x,z))continue;box(8,3.4,6,0xf3efe6,x,z);const r=new T.Mesh(new T.BoxGeometry(9,.6,7),new T.MeshStandardMaterial({color:0x5d6a6e}));r.position.set(x,LY+3.7,z);scene.add(r)}
+  // complexe CBG : usine, silos, stocks de bauxite, convoyeur, quai, minéraliers
+  box(40,14,22,0xb9bcbc,30,-70);box(26,20,16,0x9fa5a6,70,-62);box(18,8,30,0xc9c3b6,100,-76);
+  const siloM=new T.MeshStandardMaterial({color:0xd8d8d2,flatShading:true});[[52,-88],[60,-88],[68,-88],[76,-88]].forEach(([x,z])=>{const s=new T.Mesh(new T.CylinderGeometry(3.2,3.2,22,12),siloM);s.position.set(x,LY+11,z);scene.add(s)});
+  const bxM=new T.MeshStandardMaterial({color:0xa4452a,flatShading:true});[[10,-52,1.4],[45,-48,1.1],[85,-50,1.3],[115,-56,1]].forEach(([x,z,s])=>{const p=new T.Mesh(new T.SphereGeometry(10,10,6,0,Math.PI*2,0,Math.PI/2),bxM);p.scale.set(2.2*s,.9,1);p.position.set(x,LY,z);scene.add(p)});
+  const conv=box(3,2,90,0x7d7d78,45,-138,0,LY+7);for(let z=-100;z>-185;z-=12)box(1,8,1,0x5a5a55,45,z,0,0);
+  box(14,3,30,0x6a6a66,45,-196,0,1.6);
+  const ship=(x,z,col)=>{const g=new T.Group();const hull=new T.Mesh(new T.BoxGeometry(14,6,62),new T.MeshStandardMaterial({color:col,flatShading:true}));hull.position.y=3;const deck=new T.Mesh(new T.BoxGeometry(12,.6,58),new T.MeshStandardMaterial({color:0x7a3a2a}));deck.position.y=6.2;const br=new T.Mesh(new T.BoxGeometry(10,8,8),new T.MeshStandardMaterial({color:0xf2f2ee}));br.position.set(0,10,24);g.add(hull,deck,br);g.position.set(x,0,z);scene.add(g)};
+  ship(66,-196,0x2a3f5a);ship(110,-240,0x8a2a22);
+  // voie ferrée vers Sangarédi
+  const rail=new T.CatmullRomCurve3([new T.Vector3(330,0,-20),new T.Vector3(230,0,-30),new T.Vector3(160,0,-45),new T.Vector3(110,0,-60)]);
+  rail.getSpacedPoints(70).forEach((p,i,a)=>{if(!i)return;const pr=a[i-1];const m=new T.Mesh(new T.BoxGeometry(4,.3,Math.hypot(p.x-pr.x,p.z-pr.z)+.2),new T.MeshStandardMaterial({color:0x3a3330}));m.position.set((p.x+pr.x)/2,LY+.2,(p.z+pr.z)/2);m.rotation.y=Math.atan2(p.x-pr.x,p.z-pr.z);scene.add(m)});
+  for(let k=0;k<6;k++){const p=rail.getPointAt(.25+k*.055),t=rail.getTangentAt(.25+k*.055);const w=box(3.2,2.6,9,0x8a3a22,p.x,p.z,Math.atan2(t.x,t.z),LY+.3)}
+  // aéroport de Kawass
+  box(130,.25,10,0xb5b2a8,AIR.x,AIR.z,Math.PI/2-.3,LY);box(10,4,8,0xe6e2d8,AIR.x-24,AIR.z+20,0);
+  // stade + château d'eau
+  const field=new T.Mesh(new T.PlaneGeometry(44,28),new T.MeshStandardMaterial({color:0xd9b27a,roughness:1}));field.rotation.x=-Math.PI/2;field.position.set(STADE.x,LY+.2,STADE.z);scene.add(field);
+  const postM=new T.MeshStandardMaterial({color:0xffffff});[-21,21].forEach(dx=>{[-3.5,3.5].forEach(dz=>{const p=new T.Mesh(new T.CylinderGeometry(.25,.25,3,6),postM);p.position.set(STADE.x+dx,LY+1.5,STADE.z+dz);scene.add(p)});const b=new T.Mesh(new T.CylinderGeometry(.25,.25,7,6),postM);b.rotation.x=Math.PI/2;b.position.set(STADE.x+dx,LY+3,STADE.z);scene.add(b)});
+  box(44,3,4,0x9aa39a,STADE.x,STADE.z-18);
+  const tw=new T.Group(),orange=new T.MeshStandardMaterial({color:0xe2662a,flatShading:true});const col=new T.Mesh(new T.CylinderGeometry(1.6,2,26,10),orange);col.position.y=13;const tank=new T.Mesh(new T.SphereGeometry(7,18,14),orange);tank.position.y=30;tw.add(col,tank);tw.position.set(STADE.x+34,LY,STADE.z-22);scene.add(tw);
+  // marché Sahara
+  const stallC=[0xd93a2a,0x2a6ad9,0xf0b828,0x2f9a4a,0xe8e0c8];for(let i=0;i<26;i++){const a=rnd()*6.28,r=rnd()*12;box(3.4,2.2,3.4,stallC[i%5],MARKET.x+Math.cos(a)*r,MARKET.z+Math.sin(a)*r,rnd())}
+  // port de pêche : pirogues
+  const BC=[[0xd9a23a,0x2b6e9e],[0xb83a2a,0xe8c64a],[0x2f7a4a,0xe8e0c8],[0x3b6fb0,0xd94a3a]];
+  [[-166,40,.2],[-170,55,-.3],[-164,70,.5],[-175,30,-.1],[-168,86,.1],[-150,46,1.4]].forEach(([x,z,r],i)=>{const g=new T.Group();const hm=new T.MeshStandardMaterial({color:BC[i%4][0],flatShading:true});const hull=new T.Mesh(new T.BoxGeometry(3,1.6,13),hm);const st=new T.Mesh(new T.BoxGeometry(3.1,.4,13.1),new T.MeshStandardMaterial({color:BC[i%4][1]}));st.position.y=.5;const bow=new T.Mesh(new T.ConeGeometry(1.4,4,4),hm);bow.rotation.x=Math.PI/2;bow.position.z=8;g.add(hull,st,bow);g.position.set(x,x<-155?.9:LY+.8,z);g.rotation.y=r;scene.add(g)});
+  // végétation : manguiers en ville, mangrove sur les rives, palmiers
+  const P=[],M=[];for(let k=0;k<2400&&P.length<380;k++){const x=rnd()*470-140,z=rnd()*270-30;if(!inside(x,z)||inRect(x,z,PLANT,8)||Math.hypot(x-STADE.x,z-STADE.z)<28)continue;const gx=((x+140)%28+28)%28,gz=((z+20)%28+28)%28;if(gx<5||gz<5)continue;P.push([x,z,.7+rnd()*.8])}
+  for(let i=0;i<COAST.length-3;i++){const[a,b]=[COAST[i],COAST[i+1]];for(let s=0;s<1;s+=.07){const x=a[0]+(b[0]-a[0])*s,z=a[1]+(b[1]-a[1])*s;if(x>-5&&x<130&&z<-80)continue;if(x<-148&&z>20&&z<100)continue;M.push([x+(rnd()-.5)*6,z+(rnd()-.5)*6,.8+rnd()*.7])}}
+  TAIDI.forEach(([x,z])=>{for(let k=0;k<6;k++)M.push([x+(rnd()-.5)*30,z+(rnd()-.5)*16,1+rnd()*.6])});
+  const crown=new T.InstancedMesh(new T.IcosahedronGeometry(3.4,0),new T.MeshStandardMaterial({flatShading:true}),P.length),trunk=new T.InstancedMesh(new T.CylinderGeometry(.4,.55,3.4,5),new T.MeshStandardMaterial({color:0x5a3b22}),P.length);
+  P.forEach(([x,z,s],i)=>{m4.compose(v.set(x,LY+1.7*s,z),q.identity(),sc.set(s,s,s));trunk.setMatrixAt(i,m4);m4.compose(v.set(x,LY+5*s,z),q,sc.set(s*1.1,s*.85,s*1.1));crown.setMatrixAt(i,m4);c.setHSL(.26+rnd()*.06,.45,.2+rnd()*.1);crown.setColorAt(i,c)});
+  const mang=new T.InstancedMesh(new T.IcosahedronGeometry(3,0),new T.MeshStandardMaterial({color:0x2a5a2c,flatShading:true}),M.length);
+  M.forEach(([x,z,s],i)=>{m4.compose(v.set(x,LY+.8,z),q.identity(),sc.set(s*1.5,s*.8,s*1.5));mang.setMatrixAt(i,m4)});
+  scene.add(crown,trunk,mang);
+  const palmT=new T.CylinderGeometry(.3,.45,10,5),leafG=new T.ConeGeometry(4.5,1.2,7);const palmTM=new T.MeshStandardMaterial({color:0x7a5a3a}),leafM=new T.MeshStandardMaterial({color:0x3f8a3a,flatShading:true});
+  for(let z=10;z<150;z+=12){const x=-140+rnd()*6;const t=new T.Mesh(palmT,palmTM);t.position.set(x,LY+5,z);t.rotation.z=(rnd()-.5)*.2;const l=new T.Mesh(leafG,leafM);l.position.set(x,LY+10.2,z);l.rotation.x=Math.PI;scene.add(t,l)}
+  // étiquettes
+  const label=(txt,x,y,z,big)=>{const cv=document.createElement('canvas'),g=cv.getContext('2d'),fs=big?54:40;g.font=`900 italic ${fs}px Montserrat, sans-serif`;const w=Math.ceil(g.measureText(txt).width)+44;cv.width=w;cv.height=fs+30;g.font=`900 italic ${fs}px Montserrat, sans-serif`;g.fillStyle=big?'rgba(8,32,20,.0)':'rgba(8,32,20,.82)';if(!big){g.beginPath();g.roundRect?g.roundRect(0,0,w,cv.height,cv.height/2):g.rect(0,0,w,cv.height);g.fill()}g.fillStyle=big?'rgba(255,255,255,.85)':'#ffd65a';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,cv.height/2+2);const tex=new T.CanvasTexture(cv);const sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,transparent:true}));const k=big?.22:.12;sp.scale.set(w*k,cv.height*k,1);sp.position.set(x,y,z);sp.renderOrder=10;scene.add(sp);return sp};
+  label('OCÉAN ATLANTIQUE',-280,8,40,true);label('RIO NUNEZ',150,8,-205,true);
+  label('Port CBG',60,30,-120);label('Usine CBG',40,28,-62);label('Cité CBG',-72,14,-62);label('Marché Sahara',MARKET.x,12,MARKET.z);
+  label('Stade',STADE.x,12,STADE.z+6);label('Château d\'eau',STADE.x+34,48,STADE.z-22);label('Port de pêche',-172,12,58);label('Île de Taïdi',190,12,-142);
+  label('Aéroport de Kawass',AIR.x,12,AIR.z);label('Voie ferrée → Sangarédi',260,12,-32);
+  // parcours
+  const ROUTE=[[-28,170],[-55,140],[-85,112],[-112,90],[-140,64],[-142,30],[-132,-6],[-112,-30],[-80,-22],[-48,0],[-20,28],[0,56],[14,88]];
+  const curve=new T.CatmullRomCurve3(ROUTE.map(([x,z])=>new T.Vector3(x,LY+.3,z)),false,'catmullrom',.4);
+  const pts=curve.getSpacedPoints(300);const trail=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),300,.9,6,false),new T.MeshBasicMaterial({color:0xf0b828,transparent:true,opacity:.85}));scene.add(trail);
+  const flag=(x,z,col)=>{const p=new T.Mesh(new T.CylinderGeometry(.25,.25,9,6),new T.MeshStandardMaterial({color:0xffffff}));p.position.set(x,LY+4.5,z);const f=new T.Mesh(new T.BoxGeometry(5,3,.2),new T.MeshStandardMaterial({color:col}));f.position.set(x+2.6,LY+7.6,z);scene.add(p,f)};
+  flag(ROUTE[0][0],ROUTE[0][1],0x2f9a4a);flag(ROUTE[ROUTE.length-1][0]+4,ROUTE[ROUTE.length-1][1],0xf0b828);
+  label('Départ',ROUTE[0][0],16,ROUTE[0][1]);
+  // marcheurs
+  const walkers=[],skin=[0x5a3622,0x6b4228,0x4a2c1a,0x8a5a3a,0xd9a27a];
+  const bodyG=new T.CylinderGeometry(.5,.45,1.5,8),legG=new T.CylinderGeometry(.42,.38,1.3,8),headG=new T.SphereGeometry(.42,10,8),capG=new T.CylinderGeometry(.46,.46,.22,10),badgeG=new T.CircleGeometry(.24,12),badgeM=new T.MeshBasicMaterial({color:0xf0b828});
+  for(let i=0;i<24;i++){const g=new T.Group(),shirt=i%3===1?0xf2f2ee:i===7?0x2457c4:i===13?0xf2c230:0x161616;
+    const b=new T.Mesh(bodyG,new T.MeshStandardMaterial({color:shirt}));b.position.y=2.1;const l=new T.Mesh(legG,new T.MeshStandardMaterial({color:i%4===2?0xd98a1a:0x1d1d22}));l.position.y=.7;
+    const h=new T.Mesh(headG,new T.MeshStandardMaterial({color:skin[i%5]}));h.position.y=3.25;const cp=new T.Mesh(capG,new T.MeshStandardMaterial({color:[0x111111,0xffffff,0x9a1f2a,0x2b3a6a][i%4]}));cp.position.y=3.55;
+    const bd=new T.Mesh(badgeG,badgeM);bd.position.set(0,2.3,.47);g.add(b,l,h,cp,bd);g.scale.setScalar(1.25);
+    g.userData={off:(i%3-1)*1.6+(rnd()-.5)*.8,lag:Math.floor(i/3)*.006+rnd()*.003,ph:rnd()*6};scene.add(g);walkers.push(g)}
+  const camPos=new T.Vector3(-300,240,360),camLook=new T.Vector3(0,0,20);
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?64:48;camera.updateProjectionMatrix()}
+  resize();addEventListener('resize',resize);
+  const ov=new T.Vector3(),ol=new T.Vector3(),fp=new T.Vector3(),fl=new T.Vector3();
+  function frame(time,p){
+    const tl=Math.max(.004,Math.min(1,p<0?.004:p));
+    walkers.forEach(g=>{const u=Math.max(0,Math.min(1,tl-g.userData.lag)),pt=curve.getPointAt(u),tg=curve.getTangentAt(u);g.position.set(pt.x-tg.z*g.userData.off,LY+Math.abs(Math.sin(time*7+g.userData.ph))*.2*(p>=0&&p<1?1:0),pt.z+tg.x*g.userData.off);g.rotation.y=Math.atan2(tg.x,tg.z)});
+    const lead=curve.getPointAt(tl),tan=curve.getTangentAt(tl);
+    fp.set(lead.x-tan.x*34+tan.z*18,LY+22,lead.z-tan.z*34-tan.x*18);fl.set(lead.x+tan.x*18,LY+3,lead.z+tan.z*18);
+    let wp,wl;
+    if(p<0){const a=time*.04,k=-p;ov.set(Math.cos(a)*360,270,Math.sin(a)*320+60);ol.set(10,0,20);wp=ov.lerp(fp,1-k);wl=ol.lerp(fl,1-k)}
+    else if(p>=1){const a=time*.12;wp=ov.set(STADE.x+Math.cos(a)*70,48,STADE.z+Math.sin(a)*70);wl=ol.set(STADE.x+8,10,STADE.z-8)}
+    else{wp=fp;wl=fl}
+    camPos.lerp(wp,.06);camLook.lerp(wl,.08);camera.position.copy(camPos);camera.lookAt(camLook);renderer.render(scene,camera)}
+  return{frame};
+}
+let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(document.getElementById('stage'));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ========== CALENDRIER ========== */
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function nextSat(from){const d=new Date(Date.UTC(from.getUTCFullYear(),from.getUTCMonth(),from.getUTCDate(),7,0,0));let add=(6-d.getUTCDay()+7)%7;d.setUTCDate(d.getUTCDate()+add);if(d<=from)d.setUTCDate(d.getUTCDate()+7);return d}
+const fmt=d=>`Sam. ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]}`;
+let target=nextSat(new Date());
+document.getElementById('dates').innerHTML=Array.from({length:6},(_,i)=>{const d=new Date(target);d.setUTCDate(d.getUTCDate()+7*i);return `<span>${fmt(d)}</span>`}).join('');
+document.getElementById('nextLabel').textContent=`Prochain départ : samedi ${target.getUTCDate()} ${MOIS[target.getUTCMonth()]} à 7h00 (heure de Kamsar). Le rendez-vous est le même chaque semaine.`;
+const cJ=document.getElementById('cJ'),cH=document.getElementById('cH'),cM=document.getElementById('cM'),cS=document.getElementById('cS');
+function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));if(s===0&&Date.now()>target.getTime()+5400000)target=nextSat(new Date());cJ.textContent=Math.floor(s/86400);cH.textContent=pad(Math.floor(s%86400/3600));cM.textContent=pad(Math.floor(s%3600/60));cS.textContent=pad(s%60)}
+tick();setInterval(tick,1000);
+
+/* ========== STATS : courbe ========== */
+document.getElementById('histBody').innerHTML=EVO.slice().reverse().map(r=>`<tr><td>Étape ${r.e} · ${r.d}${r.l?' · '+r.l:''}</td><td>${r.p}</td><td>${r.km||'—'}</td><td>${r.t||'—'}</td><td>${r.v||'—'}</td></tr>`).join('');
+const evo=document.getElementById('evo'),evoSvg=document.getElementById('evoSvg');const tipE=document.createElement('div');tipE.className='tip-evo';evo.appendChild(tipE);
+const drawEvo=()=>{const W=evoSvg.clientWidth,H=evoSvg.clientHeight,l=W<520?28:40,r=20,t=40,b=46,mn=30,mx=70;
+  const X=i=>l+i*(W-l-r)/(EVO.length-1),Yv=v=>t+(1-(v-mn)/(mx-mn))*(H-t-b);const avg=EVO.reduce((a,e)=>a+e.p,0)/EVO.length;
+  const P=EVO.map((e,i)=>[X(i),Yv(e.p)]);let d=`M${P[0]}`;for(let i=1;i<P.length;i++){const[x0,y0]=P[i-1],[x1,y1]=P[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+  let s=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b828" stop-opacity=".45"/><stop offset="1" stop-color="#f0b828" stop-opacity="0"/></linearGradient></defs>`;
+  for(let v=30;v<=70;v+=10)s+=`<line x1="${l}" x2="${W-r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="rgba(255,255,255,.1)"/>${W<520?'':`<text x="${l-8}" y="${Yv(v)+4}" fill="#b9c9b5" font-size="12" text-anchor="end">${v}</text>`}`;
+  s+=`<path d="${d} L${P[P.length-1][0]},${H-b} L${P[0][0]},${H-b}Z" fill="url(#ga)"/><path d="${d}" fill="none" stroke="#f0b828" stroke-width="4"/>`;
+  s+=`<line x1="${l}" x2="${W-r}" y1="${Yv(avg)}" y2="${Yv(avg)}" stroke="#6ec850" stroke-width="2" stroke-dasharray="8 8"/><text x="${W-r}" y="${Yv(avg)-8}" fill="#6ec850" font-size="13" text-anchor="end" font-style="italic" font-weight="700">moyenne ${String(avg).replace('.',',')}</text>`;
+  EVO.forEach((e,i)=>{const[x,y]=P[i],rec=e.p===62;s+=`<circle cx="${x}" cy="${y}" r="9" fill="#f0b828"/><circle cx="${x}" cy="${y}" r="4.5" fill="#0a2618"/><text x="${x}" y="${y-18}" text-anchor="middle" font-family="Montserrat" font-style="italic" font-weight="900" font-size="${W<520?16:20}" fill="${rec?'#ffd65a':'#fff'}">${e.p}${rec?' ★':''}</text><text x="${x}" y="${H-24}" text-anchor="middle" font-size="${W<520?11:13}" fill="#fff" font-weight="700">${W<520?'É'+e.e:'Étape '+e.e}</text><text x="${x}" y="${H-8}" text-anchor="middle" font-size="${W<520?10:12}" fill="#b9c9b5">${e.d}</text><circle cx="${x}" cy="${y}" r="22" fill="transparent" data-i="${i}" style="cursor:pointer"/>`});
+  evoSvg.innerHTML=s};
+const roEvo=new ResizeObserver(drawEvo);roEvo.observe(evoSvg);
+evoSvg.addEventListener('pointerover',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i===undefined){tipE.style.display='none';return}const r=EVO[+i],prev=EVO[+i-1];tipE.textContent=`Étape ${r.e} · ${r.d} : ${r.p} marcheurs${prev?` (${r.p-prev.p>=0?'+':''}${r.p-prev.p})`:''}`;tipE.style.left=e.target.getAttribute('cx')+'px';tipE.style.top=e.target.getAttribute('cy')+'px';tipE.style.display='block'});
+evoSvg.addEventListener('pointerleave',()=>tipE.style.display='none');
+
+/* ========== BOUTIQUE ========== */
+const spin=document.getElementById('spin'),tee=document.getElementById('tee3d');let rotY=-20,autoSpin=true,drag=null,vel=0;
+const vFront=document.getElementById('vFront'),vBack=document.getElementById('vBack'),vSpin=document.getElementById('vSpin');
+const setSpin=v=>{autoSpin=v;vSpin.setAttribute('aria-pressed',v)};
+vFront.addEventListener('click',()=>{setSpin(false);rotY=Math.round(rotY/360)*360});
+vBack.addEventListener('click',()=>{setSpin(false);rotY=Math.round((rotY-180)/360)*360+180});
+vSpin.addEventListener('click',()=>setSpin(!autoSpin));
+tee.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,r:rotY};vel=0;tee.setPointerCapture(e.pointerId)});
+tee.addEventListener('pointermove',e=>{if(!drag)return;const nr=drag.r+(e.clientX-drag.x)*.6;vel=nr-rotY;rotY=nr});
+const endDrag=()=>{if(drag){drag=null;setSpin(false)}};tee.addEventListener('pointerup',endDrag);tee.addEventListener('pointercancel',endDrag);
+function teeFrame(dt){if(!drag){if(autoSpin&&!reduce)rotY+=dt*40;else{rotY+=vel;vel*=.92}}const n=((rotY%360)+360)%360,front=n<90||n>270;vFront.setAttribute('aria-pressed',front);vBack.setAttribute('aria-pressed',!front);spin.style.transform=`rotateX(6deg) rotateY(${rotY}deg)`}
+let color=COLORS[1],size='L',qty=1;
+const sw=document.getElementById('sw'),sizesEl=document.getElementById('sizes'),qtyEl=document.getElementById('qty');
+sw.innerHTML=COLORS.map(c=>`<button type="button" data-k="${c.k}" aria-label="${c.n}" aria-pressed="${c===color}" style="background:${c.c}"></button>`).join('');
+sizesEl.innerHTML=SIZES.map(s=>`<button type="button" aria-pressed="${s===size}">${s}</button>`).join('');
+function paint(){document.querySelectorAll('.tfill').forEach(u=>u.setAttribute('fill',color.c));document.querySelectorAll('.motto text').forEach(t=>t.setAttribute('fill',color.ink));document.querySelectorAll('.swoosh').forEach(p=>p.setAttribute('stroke',color.sw));document.querySelectorAll('.slTree').forEach(p=>p.setAttribute('fill',color.sl));document.querySelectorAll('.slTree2').forEach(p=>p.setAttribute('stroke',color.sl));document.querySelectorAll('.slTxt').forEach(p=>p.setAttribute('fill',color.k==='noir'?'#f0b828':color.sl));document.getElementById('colName').textContent=color.n;summary()}
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;color=COLORS.find(c=>c.k===b.dataset.k);sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
+sizesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.textContent;sizesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));summary()});
+document.getElementById('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);qtyEl.textContent=qty;summary()});
+document.getElementById('qPlus').addEventListener('click',()=>{qty=Math.min(50,qty+1);qtyEl.textContent=qty;summary()});
+const fName=document.getElementById('fName'),fQ=document.getElementById('fQuartier'),fTel=document.getElementById('fTel'),fNote=document.getElementById('fNote'),sumEl=document.getElementById('sum'),msg=document.getElementById('msg');
+const money=n=>n.toLocaleString('fr-FR')+' GNF';
+if(PRICE)document.getElementById('price').textContent=money(PRICE)+' le t-shirt';
+try{const s=JSON.parse(localStorage.getItem('rk-order')||'{}');fName.value=s.n||'';fQ.value=s.q||'';fTel.value=s.t||''}catch(e){}
+[fName,fQ,fTel,fNote].forEach(i=>i.addEventListener('input',()=>{summary();try{localStorage.setItem('rk-order',JSON.stringify({n:fName.value,q:fQ.value,t:fTel.value}))}catch(e){}}));
+function text(){return `Bonjour, je souhaite commander le t-shirt Randonnée Kamsar :\n• Couleur : ${color.n}\n• Taille : ${size}\n• Quantité : ${qty}${PRICE?`\n• Total : ${money(PRICE*qty)}`:''}\n• Nom : ${fName.value.trim()||'—'}\n• Quartier : ${fQ.value.trim()||'—'}\n• Téléphone : ${fTel.value.trim()||'—'}${fNote.value.trim()?`\n• Note : ${fNote.value.trim()}`:''}`}
+function summary(){sumEl.textContent=`${qty} × t-shirt ${color.n.toLowerCase()}, taille ${size}${PRICE?` · total ${money(PRICE*qty)}`:''}`}
+document.getElementById('order').addEventListener('submit',e=>{e.preventDefault();if(!fName.value.trim()){msg.textContent='Indiquez votre nom pour que l\'admin sache qui commande.';fName.focus();return}
+  const url=(ADMIN_WA?`https://wa.me/${ADMIN_WA}`:'https://wa.me/')+'?text='+encodeURIComponent(text());const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  msg.textContent=ADMIN_WA?'WhatsApp s\'ouvre avec votre commande : il ne reste qu\'à appuyer sur Envoyer.':'WhatsApp s\'ouvre : choisissez un administrateur du groupe puis envoyez le message.'});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());msg.textContent='Commande copiée : collez-la dans WhatsApp à un administrateur.'}catch(e){msg.textContent='Copie impossible ici : sélectionnez le résumé et copiez-le.'}});
+if(!ADMIN_WA)document.getElementById('how').textContent='Le groupe WhatsApp est réservé aux annonces : votre commande s\'ouvre dans WhatsApp, prête à être envoyée en privé à un administrateur de Randonnée Kamsar.';
+paint();
+
+/* ========== BOUCLE ========== */
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(auto){const end=document.getElementById('steps').offsetTop+document.getElementById('steps').offsetHeight-innerHeight;if(scrollY<end-2)scrollBy(0,innerHeight*.32*dt);else setAuto(false)}
+  prog=readProg();updateHud();if(three&&visible)three.frame(reduce?0:ts/1000,prog);teeFrame(dt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ========== PHOTOTHÈQUE ========== */
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),more=document.getElementById('more');let cat='tout',shown=24,list=ALL;
+chips.innerHTML=Object.keys(LABELS).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==='tout'}">${LABELS[k]}<b>${k==='tout'?ALL.length:CATS[k].length}</b></button>`).join('');
+function render(){list=cat==='tout'?ALL:CATS[cat];grid.innerHTML=list.slice(0,shown).map((n,i)=>`<button type="button" data-i="${i}" aria-label="Agrandir la photo ${n}"><img src="photos/thumb/p${pad(n)}.jpg" alt="Randonnée Kamsar, photo ${n}" loading="lazy"></button>`).join('');more.style.display=shown<list.length?'':'none'}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;shown=24;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+more.addEventListener('click',()=>{shown+=24;render()});render();
+
+/* ========== VISIONNEUSE ========== */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbC=document.getElementById('lbC'),lbPlay=document.getElementById('lbPlay');let srcs=[],idx=0,timer=null;
+const show=()=>{lbImg.src=srcs[idx];lbC.textContent=(idx+1)+' / '+srcs.length};
+const openLb=(a,i)=>{srcs=a;idx=i;show();lb.classList.add('open');document.getElementById('lbX').focus()};
+const stopPlay=()=>{clearInterval(timer);timer=null;lbPlay.textContent='▶ Diaporama'};
+const closeLb=()=>{lb.classList.remove('open');stopPlay()};const go=d=>{idx=(idx+d+srcs.length)%srcs.length;show()};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(list.map(n=>`photos/full/p${pad(n)}.jpg`),+b.dataset.i)});
+document.querySelectorAll('.posters,.hon').forEach(g=>{const figs=[...g.querySelectorAll('figure')];figs.forEach((f,i)=>f.addEventListener('click',()=>openLb(figs.map(x=>x.dataset.src),i)))});
+const looks=[...document.querySelectorAll('#looks img')].map(i=>i.getAttribute('src'));document.getElementById('looks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(looks,+b.dataset.i)});
+document.getElementById('lbX').addEventListener('click',closeLb);
+document.getElementById('lbP').addEventListener('click',()=>{stopPlay();go(-1)});document.getElementById('lbN').addEventListener('click',()=>{stopPlay();go(1)});
+lbPlay.addEventListener('click',()=>{if(timer)stopPlay();else{timer=setInterval(()=>go(1),3000);lbPlay.textContent='❚❚ Pause'}});
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight'){stopPlay();go(1)}if(e.key==='ArrowLeft'){stopPlay();go(-1)}});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){stopPlay();go(dx<0?1:-1)}sx=null});
+}
+</script>
+</body>
+</html>
