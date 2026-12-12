@@ -186,13 +186,13 @@ a{color:inherit}img{display:block;max-width:100%}
 </style>
 <section class="band alt" id="stats">
   <div class="wrap">
-    <h2>62 marcheurs le 5 décembre : record égalé</h2>
-    <p class="lede">6,32 km parcourus en 1h27. Le groupe compte en moyenne 55 marcheurs par sortie depuis la première étape du 31 octobre.</p>
+    <h2>65 marcheurs le 12 décembre : nouveau record</h2>
+    <p class="lede">Trois marcheurs de plus que le précédent record (62). Le groupe compte en moyenne 56 marcheurs par sortie depuis la première étape du 31 octobre, et les femmes sont de plus en plus nombreuses : 26 ce samedi contre 18 le 5 décembre.</p>
     <div class="grid4">
-      <div class="big gender"><div class="k">Participants</div><div class="n">62</div><div class="g"><span style="width:71%"></span><span style="width:29%"></span></div><div class="lg"><span>44 hommes</span><span>18 femmes</span></div></div>
-      <div class="big"><div class="k">Distance</div><div class="n">6,32<small>km</small></div><div class="d">+1,07 km vs 28 nov.</div></div>
-      <div class="big"><div class="k">Durée</div><div class="n">1h27</div><div class="d">+27 min vs 28 nov.</div></div>
-      <div class="big"><div class="k">Vitesse moyenne</div><div class="n">5,5<small>km/h</small></div><div class="d">+0,2 km/h vs 28 nov.</div></div>
+      <div class="big gender"><div class="k">Participants · 12 déc.</div><div class="n">65</div><div class="g"><span style="width:60%"></span><span style="width:40%"></span></div><div class="lg"><span>39 hommes</span><span>26 femmes</span></div></div>
+      <div class="big"><div class="k">Femmes · 12 déc.</div><div class="n">26</div><div class="d">+8 vs 5 déc. · 40 % du groupe</div></div>
+      <div class="big"><div class="k">Distance · 5 déc.</div><div class="n">6,32<small>km</small></div><div class="d">en 1h27 · plus longue sortie</div></div>
+      <div class="big"><div class="k">Moyenne par sortie</div><div class="n">56</div><div class="d">7 étapes · 395 participations</div></div>
     </div>
     <div class="chartbox">
       <h3>Évolution des marcheurs</h3>
@@ -349,7 +349,7 @@ a{color:inherit}img{display:block;max-width:100%}
 <section class="band" id="photos" data-route-id="phototheque">
   <div class="wrap">
     <h2>La photothèque</h2>
-    <p class="lede">Les photos des sorties du 14 novembre à Kassmakoro, du 21 novembre à Taïgbé, du 28 novembre dans la cité et du 5 décembre, retouchées et signées Randonnée Kamsar. Touchez une photo pour l'agrandir, la télécharger ou partager son lien.</p>
+    <p class="lede">Les photos des sorties du 14 novembre à Kassmakoro, du 21 novembre à Taïgbé, du 28 novembre dans la cité, du 5 décembre et du 12 décembre, retouchées et signées Randonnée Kamsar. Touchez une photo pour l'agrandir, la télécharger ou partager son lien.</p>
     <div class="chips" id="chips" role="group" aria-label="Filtrer les photos"></div>
     <div class="masonry" id="grid"></div>
     <div class="more"><button class="btn ghost" id="more" type="button">Afficher plus de photos</button></div>
@@ -498,10 +498,10 @@ const STEPS=[
   {tag:'Km 4,5 · Le soleil se lève',title:'La lumière dorée',text:'Le soleil se lève sur l\'estuaire. On garde la cadence autour de 5,5 km/h.',img:58},
   {tag:'8h27 · Arrivée',title:'Au stade',text:'6,32 km plus tard, tout le monde se retrouve au terrain, près du château d\'eau, pour la photo de groupe.',img:75},
 ];
-const EVO=[{e:1,d:'31 oct.',p:49},{e:2,d:'7 nov.',p:62},{e:3,d:'14 nov.',p:43,l:'Kassmakoro'},{e:4,d:'21 nov.',p:60,l:'Taïgbé'},{e:5,d:'28 nov.',p:54,l:'Gazon',km:'5,25 km',t:'1h00',v:'5,3 km/h'},{e:6,d:'5 déc.',p:62,km:'6,32 km',t:'1h27',v:'5,5 km/h'}];
-const CATS={rues:[1,2,3,5,9,11,13,14,15,17,18,19,20,21,22,23,24,25,26,32,33,34,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],eau:[7,8,10,27,28,29,30,31,35,36,37,38,40,88,89],terrain:[66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87],portraits:[4,6,12,16,39,41],cite:Array.from({length:20},(_,i)=>i+90),kass:Array.from({length:19},(_,i)=>i+110),taig:Array.from({length:20},(_,i)=>i+129)};
-const LABELS={tout:'Tout',cite:'28 nov. · Dans la cité',kass:'14 nov. · Kassmakoro',taig:'21 nov. · Taïgbé',rues:'5 déc. · Dans les rues',eau:'5 déc. · Au bord de l\'eau',terrain:'5 déc. · Au terrain',portraits:'5 déc. · Portraits'};
-const ALL=Array.from({length:148},(_,i)=>i+1);
+const EVO=[{e:1,d:'31 oct.',p:49},{e:2,d:'7 nov.',p:62},{e:3,d:'14 nov.',p:43,l:'Kassmakoro'},{e:4,d:'21 nov.',p:60,l:'Taïgbé'},{e:5,d:'28 nov.',p:54,l:'Gazon',km:'5,25 km',t:'1h00',v:'5,3 km/h'},{e:6,d:'5 déc.',p:62,km:'6,32 km',t:'1h27',v:'5,5 km/h'},{e:7,d:'12 déc.',p:65}];
+const CATS={rues:[1,2,3,5,9,11,13,14,15,17,18,19,20,21,22,23,24,25,26,32,33,34,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],eau:[7,8,10,27,28,29,30,31,35,36,37,38,40,88,89],terrain:[66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87],portraits:[4,6,12,16,39,41],cite:Array.from({length:20},(_,i)=>i+90),kass:Array.from({length:19},(_,i)=>i+110),taig:Array.from({length:20},(_,i)=>i+129),dec12:Array.from({length:40},(_,i)=>i+149)};
+const LABELS={tout:'Tout',dec12:'12 déc. · Record 65',cite:'28 nov. · Dans la cité',kass:'14 nov. · Kassmakoro',taig:'21 nov. · Taïgbé',rues:'5 déc. · Dans les rues',eau:'5 déc. · Au bord de l\'eau',terrain:'5 déc. · Au terrain',portraits:'5 déc. · Portraits'};
+const ALL=Array.from({length:188},(_,i)=>i+1);
 const COLORS=[{k:'blanc',n:'Blanc',c:'#f4f3ef',ink:'#16553a',sw:'#e8a91a',sl:'#16553a'},{k:'noir',n:'Noir',c:'#1b1c1e',ink:'#ffffff',sw:'#f0b828',sl:'#2f8a3c'},{k:'bleu',n:'Bleu',c:'#1f55c4',ink:'#ffffff',sw:'#f0b828',sl:'#ffffff'},{k:'jaune',n:'Jaune',c:'#f2c230',ink:'#14492f',sw:'#14492f',sl:'#14492f'}];
 const SIZES=['S','M','L','XL','XXL','3XL'];
 
@@ -667,14 +667,14 @@ tick();setInterval(tick,1000);
 /* ========== STATS : courbe ========== */
 document.getElementById('histBody').innerHTML=EVO.slice().reverse().map(r=>`<tr><td>Étape ${r.e} · ${r.d}${r.l?' · '+r.l:''}</td><td>${r.p}</td><td>${r.km||'—'}</td><td>${r.t||'—'}</td><td>${r.v||'—'}</td></tr>`).join('');
 const evo=document.getElementById('evo'),evoSvg=document.getElementById('evoSvg');const tipE=document.createElement('div');tipE.className='tip-evo';evo.appendChild(tipE);
-const drawEvo=()=>{const W=evoSvg.clientWidth,H=evoSvg.clientHeight,l=W<520?28:40,r=20,t=40,b=46,mn=30,mx=70;
+const drawEvo=()=>{const W=evoSvg.clientWidth,H=evoSvg.clientHeight,l=W<520?28:40,r=W<520?26:40,t=40,b=46,mn=30,mx=70;
   const X=i=>l+i*(W-l-r)/(EVO.length-1),Yv=v=>t+(1-(v-mn)/(mx-mn))*(H-t-b);const avg=EVO.reduce((a,e)=>a+e.p,0)/EVO.length;
   const P=EVO.map((e,i)=>[X(i),Yv(e.p)]);let d=`M${P[0]}`;for(let i=1;i<P.length;i++){const[x0,y0]=P[i-1],[x1,y1]=P[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
   let s=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b828" stop-opacity=".45"/><stop offset="1" stop-color="#f0b828" stop-opacity="0"/></linearGradient></defs>`;
   for(let v=30;v<=70;v+=10)s+=`<line x1="${l}" x2="${W-r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="rgba(255,255,255,.1)"/>${W<520?'':`<text x="${l-8}" y="${Yv(v)+4}" fill="#b9c9b5" font-size="12" text-anchor="end">${v}</text>`}`;
   s+=`<path d="${d} L${P[P.length-1][0]},${H-b} L${P[0][0]},${H-b}Z" fill="url(#ga)"/><path d="${d}" fill="none" stroke="#f0b828" stroke-width="4"/>`;
-  s+=`<line x1="${l}" x2="${W-r}" y1="${Yv(avg)}" y2="${Yv(avg)}" stroke="#6ec850" stroke-width="2" stroke-dasharray="8 8"/><text x="${W-r}" y="${Yv(avg)-8}" fill="#6ec850" font-size="13" text-anchor="end" font-style="italic" font-weight="700">moyenne ${String(avg).replace('.',',')}</text>`;
-  EVO.forEach((e,i)=>{const[x,y]=P[i],rec=e.p===62;s+=`<circle cx="${x}" cy="${y}" r="9" fill="#f0b828"/><circle cx="${x}" cy="${y}" r="4.5" fill="#0a2618"/><text x="${x}" y="${y-18}" text-anchor="middle" font-family="Montserrat" font-style="italic" font-weight="900" font-size="${W<520?16:20}" fill="${rec?'#ffd65a':'#fff'}">${e.p}${rec?' ★':''}</text><text x="${x}" y="${H-24}" text-anchor="middle" font-size="${W<520?11:13}" fill="#fff" font-weight="700">${W<520?'É'+e.e:'Étape '+e.e}</text><text x="${x}" y="${H-8}" text-anchor="middle" font-size="${W<520?10:12}" fill="#b9c9b5">${e.d}</text><circle cx="${x}" cy="${y}" r="22" fill="transparent" data-i="${i}" style="cursor:pointer"/>`});
+  s+=`<line x1="${l}" x2="${W-r}" y1="${Yv(avg)}" y2="${Yv(avg)}" stroke="#6ec850" stroke-width="2" stroke-dasharray="8 8"/><text x="${W-r}" y="${Yv(avg)-8}" fill="#6ec850" font-size="13" text-anchor="end" font-style="italic" font-weight="700">moyenne ${(Math.round(avg*10)/10).toString().replace('.',',')}</text>`;
+  EVO.forEach((e,i)=>{const[x,y]=P[i],rec=e.p===Math.max(...EVO.map(x=>x.p));s+=`<circle cx="${x}" cy="${y}" r="9" fill="#f0b828"/><circle cx="${x}" cy="${y}" r="4.5" fill="#0a2618"/><text x="${x}" y="${y-18}" text-anchor="middle" font-family="Montserrat" font-style="italic" font-weight="900" font-size="${W<520?16:20}" fill="${rec?'#ffd65a':'#fff'}">${e.p}${rec?' ★':''}</text><text x="${x}" y="${H-24}" text-anchor="middle" font-size="${W<520?11:13}" fill="#fff" font-weight="700">${W<520?'É'+e.e:'Étape '+e.e}</text><text x="${x}" y="${H-8}" text-anchor="middle" font-size="${W<520?10:12}" fill="#b9c9b5">${e.d}</text><circle cx="${x}" cy="${y}" r="22" fill="transparent" data-i="${i}" style="cursor:pointer"/>`});
   evoSvg.innerHTML=s};
 const roEvo=new ResizeObserver(drawEvo);roEvo.observe(evoSvg);
 evoSvg.addEventListener('pointerover',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i===undefined){tipE.style.display='none';return}const r=EVO[+i],prev=EVO[+i-1];tipE.textContent=`Étape ${r.e} · ${r.d} : ${r.p} marcheurs${prev?` (${r.p-prev.p>=0?'+':''}${r.p-prev.p})`:''}`;tipE.style.left=e.target.getAttribute('cx')+'px';tipE.style.top=e.target.getAttribute('cy')+'px';tipE.style.display='block'});
@@ -723,8 +723,8 @@ requestAnimationFrame(loop);
 /* ========== PHOTOTHÈQUE ========== */
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),more=document.getElementById('more');let cat='tout',shown=24,list=ALL;
 chips.innerHTML=Object.keys(LABELS).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==='tout'}">${LABELS[k]}<b>${k==='tout'?ALL.length:CATS[k].length}</b></button>`).join('');
-const ZIPS={dec5:{f:'randonnee-kamsar-5-decembre.zip',n:'5 déc.'},nov28:{f:'randonnee-kamsar-28-novembre-cite.zip',n:'28 nov. · Cité'},nov21:{f:'randonnee-kamsar-21-novembre-taigbe.zip',n:'21 nov. · Taïgbé'},nov14:{f:'randonnee-kamsar-14-novembre-kassmakoro.zip',n:'14 nov. · Kassmakoro'}};
-const ZCAT={rues:'dec5',eau:'dec5',terrain:'dec5',portraits:'dec5',cite:'nov28',taig:'nov21',kass:'nov14'};
+const ZIPS={dec12z:{f:'randonnee-kamsar-12-decembre.zip',n:'12 déc.'},dec5:{f:'randonnee-kamsar-5-decembre.zip',n:'5 déc.'},nov28:{f:'randonnee-kamsar-28-novembre-cite.zip',n:'28 nov. · Cité'},nov21:{f:'randonnee-kamsar-21-novembre-taigbe.zip',n:'21 nov. · Taïgbé'},nov14:{f:'randonnee-kamsar-14-novembre-kassmakoro.zip',n:'14 nov. · Kassmakoro'}};
+const ZCAT={dec12:'dec12z',rues:'dec5',eau:'dec5',terrain:'dec5',portraits:'dec5',cite:'nov28',taig:'nov21',kass:'nov14'};
 const dlEl=document.getElementById('dl');
 function renderDl(){const keys=cat==='tout'?Object.keys(ZIPS):[ZCAT[cat]];dlEl.innerHTML=keys.map(k=>`<a href="telechargements/${ZIPS[k].f}" download>⬇ Toutes les photos · ${ZIPS[k].n} <span>(zip)</span></a>`).join('')}
 function render(){list=cat==='tout'?ALL:CATS[cat];renderDl();grid.innerHTML=list.slice(0,shown).map((n,i)=>`<button type="button" data-i="${i}" aria-label="Agrandir la photo ${n}"><img src="photos/thumb/p${pad(n)}.jpg" alt="Randonnée Kamsar, photo ${n}" loading="lazy"></button>`).join('');more.style.display=shown<list.length?'':'none'}
