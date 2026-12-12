@@ -2,7 +2,7 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/(parcours|calendrier|stats|boutique|affiches|phototheque|jeu|equipe|rejoindre)", "destination": "/index.html" },
+    { "source": "/(parcours|calendrier|stats|boutique|affiches|phototheque|jeu|equipe|rejoindre|12-decembre)", "destination": "/index.html" },
     { "source": "/photo-:n(\\d+)", "destination": "/index.html" }
   ],
   "redirects": [

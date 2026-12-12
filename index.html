@@ -500,9 +500,9 @@ const STEPS=[
   {tag:'8h27 · Arrivée',title:'Au stade',text:'6,32 km plus tard, tout le monde se retrouve au terrain, près du château d\'eau, pour la photo de groupe.',img:75},
 ];
 const EVO=[{e:1,d:'31 oct.',p:49},{e:2,d:'7 nov.',p:62},{e:3,d:'14 nov.',p:43,l:'Kassmakoro'},{e:4,d:'21 nov.',p:60,l:'Taïgbé'},{e:5,d:'28 nov.',p:54,l:'Gazon',km:'5,25 km',t:'1h00',v:'5,3 km/h'},{e:6,d:'5 déc.',p:62,km:'6,32 km',t:'1h27',v:'5,5 km/h'},{e:7,d:'12 déc.',p:65}];
-const CATS={rues:[1,2,3,5,9,11,13,14,15,17,18,19,20,21,22,23,24,25,26,32,33,34,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],eau:[7,8,10,27,28,29,30,31,35,36,37,38,40,88,89],terrain:[66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87],portraits:[4,6,12,16,39,41],cite:Array.from({length:20},(_,i)=>i+90),kass:Array.from({length:19},(_,i)=>i+110),taig:Array.from({length:20},(_,i)=>i+129),dec12:Array.from({length:40},(_,i)=>i+149)};
-const LABELS={tout:'Tout',dec12:'12 déc. · Record 65',cite:'28 nov. · Dans la cité',kass:'14 nov. · Kassmakoro',taig:'21 nov. · Taïgbé',rues:'5 déc. · Dans les rues',eau:'5 déc. · Au bord de l\'eau',terrain:'5 déc. · Au terrain',portraits:'5 déc. · Portraits'};
-const ALL=Array.from({length:188},(_,i)=>i+1);
+const CATS={rues:[1,2,3,5,9,11,13,14,15,17,18,19,20,21,22,23,24,25,26,32,33,34,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65],eau:[7,8,10,27,28,29,30,31,35,36,37,38,40,88,89],terrain:[66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87],portraits:[4,6,12,16,39,41],cite:Array.from({length:20},(_,i)=>i+90),kass:Array.from({length:19},(_,i)=>i+110),taig:Array.from({length:20},(_,i)=>i+129),dec12:Array.from({length:156},(_,i)=>i+149)};
+const LABELS={tout:'Tout',dec12:'12 déc. · Toutes les photos',cite:'28 nov. · Dans la cité',kass:'14 nov. · Kassmakoro',taig:'21 nov. · Taïgbé',rues:'5 déc. · Dans les rues',eau:'5 déc. · Au bord de l\'eau',terrain:'5 déc. · Au terrain',portraits:'5 déc. · Portraits'};
+const ALL=Array.from({length:304},(_,i)=>i+1);
 const COLORS=[{k:'blanc',n:'Blanc',c:'#f4f3ef',ink:'#16553a',sw:'#e8a91a',sl:'#16553a'},{k:'noir',n:'Noir',c:'#1b1c1e',ink:'#ffffff',sw:'#f0b828',sl:'#2f8a3c'},{k:'bleu',n:'Bleu',c:'#1f55c4',ink:'#ffffff',sw:'#f0b828',sl:'#ffffff'},{k:'jaune',n:'Jaune',c:'#f2c230',ink:'#14492f',sw:'#14492f',sl:'#14492f'}];
 const SIZES=['S','M','L','XL','XXL','3XL'];
 
@@ -752,8 +752,8 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key
 var currentRoute='';
 const PATHS=/(^|\.)randonneekamsar\.com$|\.vercel\.app$/.test(location.hostname);
 const ORIGIN=PATHS?location.origin:'https://randonneekamsar.com';
-const RMAP={'':'accueil',parcours:'accueil',calendrier:'calendrier',stats:'stats',boutique:'boutique',affiches:'affiches',phototheque:'photos',jeu:'jeu',equipe:'equipe',rejoindre:'rejoindre'};
-const TITLES={'':'Randonnée Kamsar · Marche chaque samedi à 7h à Kamsar',parcours:'Parcours 3D',calendrier:'Calendrier',stats:'Statistiques',boutique:'Boutique t-shirts',affiches:'Affiches',phototheque:'Photothèque',jeu:'Jeu Kamsar Run',equipe:'L\'équipe',rejoindre:'Nous rejoindre'};
+const RMAP={'':'accueil',parcours:'accueil',calendrier:'calendrier',stats:'stats',boutique:'boutique',affiches:'affiches',phototheque:'photos',jeu:'jeu',equipe:'equipe',rejoindre:'rejoindre','12-decembre':'photos'};
+const TITLES={'12-decembre':'Photos du 12 décembre','':'Randonnée Kamsar · Marche chaque samedi à 7h à Kamsar',parcours:'Parcours 3D',calendrier:'Calendrier',stats:'Statistiques',boutique:'Boutique t-shirts',affiches:'Affiches',phototheque:'Photothèque',jeu:'Jeu Kamsar Run',equipe:'L\'équipe',rejoindre:'Nous rejoindre'};
 function linkFor(r){return ORIGIN+'/'+r}
 function readRoute(){const raw=PATHS?location.pathname.replace(/^\/+|\/+$/g,''):location.hash.slice(1);return decodeURIComponent(raw).toLowerCase()}
 function setUrl(r,replace){try{const u=PATHS?('/'+r):(r?'#'+r:location.pathname+location.search);if((PATHS?location.pathname:location.hash)===(PATHS?u:(r?'#'+r:'')))return;history[replace?'replaceState':'pushState']({r},'',u)}catch(e){}
@@ -763,11 +763,12 @@ function route(r,push,noScroll){r=r||'';
   if(m){const n=+m[1];if(n>=1&&n<=ALL.length){document.getElementById('photos').scrollIntoView();currentRoute='phototheque';openLb(ALL.map(k=>`photos/full/p${pad(k)}.jpg`),n-1,ALL);return}r='phototheque'}
   if(!(r in RMAP))r='';
   currentRoute=r;if(push!==undefined)setUrl(r,!push);else setUrl(r,true);
+  if(r==='12-decembre'){const b=chips.querySelector('[data-k=dec12]');if(b&&cat!=='dec12')b.click();if(!noScroll){const go=()=>chips.scrollIntoView({block:'start'});go();setTimeout(go,500);setTimeout(go,1400)}return}
   if(r==='parcours'&&mode!=='tour')startTour();
   if(noScroll)return;const bh=reduce?'auto':'smooth';if(r===''||r==='parcours')scrollTo({top:0,behavior:bh});else{const el=document.getElementById(RMAP[r]);if(el)el.scrollIntoView({behavior:bh})}}
 document.querySelectorAll('[data-route]').forEach(a=>{const r=a.dataset.route;a.setAttribute('href',PATHS?'/'+r:(r?'#'+r:'#accueil'));a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(lb.classList.contains('open'))closeLb();route(r,true)})});
 addEventListener(PATHS?'popstate':'hashchange',()=>{const r=readRoute();if(!r.startsWith('photo-')&&lb.classList.contains('open')){lb.classList.remove('open');stopPlay()}route(r,undefined)});
-const spy=new IntersectionObserver(es=>{if(lb.classList.contains('open'))return;es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;let r=Object.keys(RMAP).find(k=>RMAP[k]===id&&k!=='parcours');if(id==='accueil')r=mode==='tour'?'parcours':'';if(r!==undefined&&r!==currentRoute){currentRoute=r;setUrl(r,true)}})},{rootMargin:'-45% 0px -50% 0px'});
+const spy=new IntersectionObserver(es=>{if(lb.classList.contains('open'))return;es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;let r=Object.keys(RMAP).find(k=>RMAP[k]===id&&k!=='parcours'&&k!=='12-decembre');if(id==='accueil')r=mode==='tour'?'parcours':'';if(r!==undefined&&r!==currentRoute){currentRoute=r;setUrl(r,true)}})},{rootMargin:'-45% 0px -50% 0px'});
 Object.values(RMAP).forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 {const r0=readRoute();if(r0)setTimeout(()=>route(r0,undefined),60)}
 let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){stopPlay();go(dx<0?1:-1)}sx=null});
